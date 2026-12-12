@@ -1,0 +1,29 @@
+{% extends "field/base.html" %}{% block title %}Assets · YAVA Field Checklist{% endblock %}{% block content %}
+<section class="hero"><p class="eyebrow">On-site assessment</p>
+<h1>Field checklist</h1>
+<p class="muted">Pick an asset, work through the checks on your phone, and watch the live risk score update as you go. Everything saves as you tap.</p>
+<div class="btn-row"><a class="btn" href="/field/new" style="background:#fff;color:var(--navy);border-color:#fff">+ New asset assessment</a>
+{% if resume_id %}<a class="btn secondary" href="/field/{{ resume_id }}">Resume where you stopped</a>{% endif %}</div></section>
+
+<section class="card"><p class="eyebrow">Backend API</p>
+<h2><span class="pill grade-low"><span class="dot"></span>API live</span> POST /score</h2>
+<p class="muted">Prashanth's scoring API is running in this app — contract, examples and Swagger docs are on the API tab.</p>
+<div class="btn-row"><a class="btn secondary" href="/field/api">Show backend API</a>
+<a class="btn secondary" href="/docs">Open /docs</a></div></section>
+
+<h2>Assets</h2>
+{% for x in items %}<section class="card">
+<div style="display:flex;gap:10px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap">
+<div><h2 style="margin-bottom:2px">{{ x.a.facility.name or 'Untitled asset' }}</h2>
+<p class="muted small" style="margin:0">{{ x.a.facility.type or '' }}{% if x.a.facility.region %} · {{ x.a.facility.region }}{% endif %}<br>Updated {{ x.a.updated_at }}</p></div>
+{% if x.result %}<span class="pill grade-{{ x.result.grade|lower }}"><span class="dot"></span>TRS {{ '%.1f'|format(x.result.trs) }} · {{ x.result.grade }}</span>{% endif %}
+</div>
+<div class="bar" role="progressbar" aria-valuenow="{{ x.done }}" aria-valuemin="0" aria-valuemax="{{ x.total }}" aria-label="Checks complete">
+<i style="width:{{ (100 * x.done / x.total)|round(1) if x.total else 0 }}%"></i></div>
+<p class="muted" style="margin:4px 0 0">{{ x.done }}/{{ x.total }} checks complete</p>
+<div class="btn-row"><a class="btn" href="/field/{{ x.a.id }}">Resume</a>
+<a class="btn secondary" href="/field/{{ x.a.id }}/domains">Domains</a>
+<a class="btn secondary" href="/field/{{ x.a.id }}/summary">Summary</a></div></section>
+{% else %}<section class="card empty"><span class="big" aria-hidden="true">▦</span>
+<b>No assessments yet</b><p>Start a new asset assessment above — it takes a minute to set up.</p></section>{% endfor %}
+{% endblock %}

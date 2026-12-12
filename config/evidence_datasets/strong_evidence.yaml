@@ -1,0 +1,433 @@
+name: strong_evidence
+description: 'Evidence version of the strong dataset: same findings, with evidence
+  tags and client claims added.'
+based_on: config/datasets/strong.yaml
+answers:
+  PHY-PER-01:
+    assessor_finding: 5
+    client_claim: 5
+    evidence_tag: Verified
+  PHY-PER-02:
+    assessor_finding: 5
+    client_claim: 5
+    evidence_tag: Verified
+  PHY-PER-03:
+    assessor_finding: 4
+    client_claim: 4
+    evidence_tag: Verified
+  PHY-PER-04:
+    assessor_finding: 5
+    client_claim: 5
+    evidence_tag: Verified
+  PHY-PER-05:
+    assessor_finding: 5
+    client_claim: 5
+    evidence_tag: Observed
+  PHY-PER-06:
+    assessor_finding: 4
+    client_claim: 4
+    evidence_tag: Verified
+  PHY-SUR-01:
+    assessor_finding: 5
+    client_claim: 5
+    evidence_tag: Verified
+  PHY-SUR-02:
+    assessor_finding: 4
+    client_claim: 4
+    evidence_tag: Verified
+  PHY-SUR-03:
+    assessor_finding: 4
+    client_claim: 4
+    evidence_tag: Verified
+  PHY-SUR-04:
+    assessor_finding: 5
+    client_claim: 5
+    evidence_tag: Observed
+  PHY-SUR-05:
+    assessor_finding: 5
+    client_claim: 5
+    evidence_tag: Verified
+  PHY-SUR-06:
+    assessor_finding: 4
+    client_claim: 4
+    evidence_tag: Verified
+  PHY-ACC-01:
+    assessor_finding: 4
+    client_claim: 4
+    evidence_tag: Verified
+  PHY-ACC-02:
+    assessor_finding: 5
+    client_claim: 5
+    evidence_tag: Verified
+  PHY-ACC-03:
+    assessor_finding: 5
+    client_claim: 5
+    evidence_tag: Observed
+  PHY-ACC-04:
+    assessor_finding: 5
+    client_claim: 5
+    evidence_tag: Verified
+  PHY-ACC-05:
+    assessor_finding: 5
+    client_claim: 5
+    evidence_tag: Verified
+  PHY-ACC-06:
+    assessor_finding: 4
+    client_claim: 4
+    evidence_tag: Verified
+  PHY-INF-01:
+    assessor_finding: 5
+    client_claim: 5
+    evidence_tag: Verified
+  PHY-INF-02:
+    assessor_finding: 4
+    client_claim: 4
+    evidence_tag: Observed
+  PHY-INF-03:
+    assessor_finding: 4
+    client_claim: 4
+    evidence_tag: Verified
+  PHY-INF-04:
+    assessor_finding: 4
+    client_claim: 4
+    evidence_tag: Verified
+  PHY-INF-05:
+    assessor_finding: 4
+    client_claim: 4
+    evidence_tag: Verified
+  PHY-INF-06:
+    assessor_finding: 5
+    client_claim: 5
+    evidence_tag: Verified
+  PHY-GUA-01:
+    assessor_finding: 5
+    client_claim: 5
+    evidence_tag: Observed
+  PHY-GUA-02:
+    assessor_finding: 5
+    client_claim: 5
+    evidence_tag: Verified
+  PHY-GUA-03:
+    assessor_finding: 5
+    client_claim: 5
+    evidence_tag: Verified
+  PHY-GUA-04:
+    assessor_finding: 5
+    client_claim: 5
+    evidence_tag: Verified
+  PHY-GUA-05:
+    assessor_finding: 4
+    client_claim: 4
+    evidence_tag: Verified
+  PHY-GUA-06:
+    assessor_finding: 5
+    client_claim: 5
+    evidence_tag: Observed
+  PHY-ENV-01:
+    assessor_finding: 4
+    client_claim: 4
+    evidence_tag: Verified
+  PHY-ENV-02:
+    assessor_finding: 5
+    client_claim: 5
+    evidence_tag: Verified
+  PHY-ENV-03:
+    assessor_finding: 5
+    client_claim: 5
+    evidence_tag: Verified
+  PHY-ENV-04:
+    assessor_finding: 5
+    client_claim: 5
+    evidence_tag: Verified
+  PHY-ENV-05:
+    assessor_finding: 5
+    client_claim: 5
+    evidence_tag: Observed
+  PHY-ENV-06:
+    assessor_finding: 5
+    client_claim: 5
+    evidence_tag: Verified
+  CYB-VUL-01:
+    assessor_finding: 5
+    client_claim: 5
+    evidence_tag: Verified
+  CYB-VUL-02:
+    assessor_finding: 5
+    client_claim: 5
+    evidence_tag: Verified
+  CYB-VUL-03:
+    assessor_finding: 5
+    client_claim: 5
+    evidence_tag: Verified
+  CYB-VUL-04:
+    assessor_finding: 5
+    client_claim: 5
+    evidence_tag: Observed
+  CYB-VUL-05:
+    assessor_finding: 5
+    client_claim: 5
+    evidence_tag: Verified
+  CYB-VUL-06:
+    assessor_finding: 4
+    client_claim: 4
+    evidence_tag: Verified
+  CYB-PAT-01:
+    assessor_finding: 5
+    client_claim: 5
+    evidence_tag: Verified
+  CYB-PAT-02:
+    assessor_finding: 4
+    client_claim: 4
+    evidence_tag: Verified
+  CYB-PAT-03:
+    assessor_finding: 4
+    client_claim: 4
+    evidence_tag: Observed
+  CYB-PAT-04:
+    assessor_finding: 5
+    client_claim: 5
+    evidence_tag: Verified
+  CYB-PAT-05:
+    assessor_finding: 5
+    client_claim: 5
+    evidence_tag: Verified
+  CYB-PAT-06:
+    assessor_finding: 4
+    client_claim: 4
+    evidence_tag: Verified
+  CYB-ATT-01:
+    assessor_finding: 5
+    client_claim: 5
+    evidence_tag: Verified
+  CYB-ATT-02:
+    assessor_finding: 5
+    client_claim: 5
+    evidence_tag: Observed
+  CYB-ATT-03:
+    assessor_finding: 5
+    client_claim: 5
+    evidence_tag: Verified
+  CYB-ATT-04:
+    assessor_finding: 4
+    client_claim: 4
+    evidence_tag: Verified
+  CYB-ATT-05:
+    assessor_finding: 5
+    client_claim: 5
+    evidence_tag: Verified
+  CYB-ATT-06:
+    assessor_finding: 5
+    client_claim: 5
+    evidence_tag: Verified
+  CYB-IDE-01:
+    assessor_finding: 5
+    client_claim: 5
+    evidence_tag: Observed
+  CYB-IDE-02:
+    assessor_finding: 4
+    client_claim: 4
+    evidence_tag: Verified
+  CYB-IDE-03:
+    assessor_finding: 5
+    client_claim: 5
+    evidence_tag: Verified
+  CYB-IDE-04:
+    assessor_finding: 4
+    client_claim: 4
+    evidence_tag: Verified
+  CYB-IDE-05:
+    assessor_finding: 5
+    client_claim: 5
+    evidence_tag: Verified
+  CYB-IDE-06:
+    assessor_finding: 5
+    client_claim: 5
+    evidence_tag: Observed
+  CYB-CLO-01:
+    assessor_finding: 4
+    client_claim: 4
+    evidence_tag: Verified
+  CYB-CLO-02:
+    assessor_finding: 4
+    client_claim: 4
+    evidence_tag: Verified
+  CYB-CLO-03:
+    assessor_finding: 4
+    client_claim: 4
+    evidence_tag: Verified
+  CYB-CLO-04:
+    assessor_finding: 4
+    client_claim: 4
+    evidence_tag: Verified
+  CYB-CLO-05:
+    assessor_finding: 4
+    client_claim: 4
+    evidence_tag: Observed
+  CYB-CLO-06:
+    assessor_finding: 4
+    client_claim: 4
+    evidence_tag: Verified
+  CYB-EXT-01:
+    assessor_finding: 5
+    client_claim: 5
+    evidence_tag: Verified
+  CYB-EXT-02:
+    assessor_finding: 4
+    client_claim: 4
+    evidence_tag: Verified
+  CYB-EXT-03:
+    assessor_finding: 4
+    client_claim: 4
+    evidence_tag: Verified
+  CYB-EXT-04:
+    assessor_finding: 5
+    client_claim: 5
+    evidence_tag: Observed
+  CYB-EXT-05:
+    assessor_finding: 5
+    client_claim: 5
+    evidence_tag: Verified
+  OPS-INC-01:
+    assessor_finding: 4
+    client_claim: 4
+    evidence_tag: Verified
+  OPS-INC-02:
+    assessor_finding: 5
+    client_claim: 5
+    evidence_tag: Verified
+  OPS-INC-03:
+    assessor_finding: 5
+    client_claim: 5
+    evidence_tag: Verified
+  OPS-INC-04:
+    assessor_finding: 5
+    client_claim: 5
+    evidence_tag: Observed
+  OPS-INC-05:
+    assessor_finding: 4
+    client_claim: 4
+    evidence_tag: Verified
+  OPS-INC-06:
+    assessor_finding: 5
+    client_claim: 5
+    evidence_tag: Verified
+  OPS-SOP-01:
+    assessor_finding: 4
+    client_claim: 4
+    evidence_tag: Verified
+  OPS-SOP-02:
+    assessor_finding: 5
+    client_claim: 5
+    evidence_tag: Verified
+  OPS-SOP-03:
+    assessor_finding: 4
+    client_claim: 4
+    evidence_tag: Observed
+  OPS-SOP-04:
+    assessor_finding: 4
+    client_claim: 4
+    evidence_tag: Verified
+  OPS-SOP-05:
+    assessor_finding: 5
+    client_claim: 5
+    evidence_tag: Verified
+  OPS-SOP-06:
+    assessor_finding: 4
+    client_claim: 4
+    evidence_tag: Verified
+  OPS-MAI-01:
+    assessor_finding: 4
+    client_claim: 4
+    evidence_tag: Verified
+  OPS-MAI-02:
+    assessor_finding: 4
+    client_claim: 4
+    evidence_tag: Observed
+  OPS-MAI-03:
+    assessor_finding: 4
+    client_claim: 4
+    evidence_tag: Verified
+  OPS-MAI-04:
+    assessor_finding: 4
+    client_claim: 4
+    evidence_tag: Verified
+  OPS-MAI-05:
+    assessor_finding: 5
+    client_claim: 5
+    evidence_tag: Verified
+  OPS-MAI-06:
+    assessor_finding: 5
+    client_claim: 5
+    evidence_tag: Verified
+  OPS-WOR-01:
+    assessor_finding: 4
+    client_claim: 4
+    evidence_tag: Observed
+  OPS-WOR-02:
+    assessor_finding: 4
+    client_claim: 4
+    evidence_tag: Verified
+  OPS-WOR-03:
+    assessor_finding: 4
+    client_claim: 4
+    evidence_tag: Verified
+  OPS-WOR-04:
+    assessor_finding: 4
+    client_claim: 4
+    evidence_tag: Verified
+  OPS-WOR-05:
+    assessor_finding: 4
+    client_claim: 4
+    evidence_tag: Verified
+  OPS-WOR-06:
+    assessor_finding: 4
+    client_claim: 4
+    evidence_tag: Observed
+  OPS-VEN-01:
+    assessor_finding: 4
+    client_claim: 4
+    evidence_tag: Verified
+  OPS-VEN-02:
+    assessor_finding: 5
+    client_claim: 5
+    evidence_tag: Verified
+  OPS-VEN-03:
+    assessor_finding: 5
+    client_claim: 5
+    evidence_tag: Verified
+  OPS-VEN-04:
+    assessor_finding: 4
+    client_claim: 4
+    evidence_tag: Verified
+  OPS-VEN-05:
+    assessor_finding: 4
+    client_claim: 4
+    evidence_tag: Observed
+  OPS-VEN-06:
+    assessor_finding: 5
+    client_claim: 5
+    evidence_tag: Verified
+  OPS-BUS-01:
+    assessor_finding: 5
+    client_claim: 5
+    evidence_tag: Verified
+  OPS-BUS-02:
+    assessor_finding: 5
+    client_claim: 5
+    evidence_tag: Verified
+  OPS-BUS-03:
+    assessor_finding: 4
+    client_claim: 4
+    evidence_tag: Verified
+  OPS-BUS-04:
+    assessor_finding: 4
+    client_claim: 4
+    evidence_tag: Observed
+  OPS-BUS-05:
+    assessor_finding: 4
+    client_claim: 4
+    evidence_tag: Verified
+  OPS-BUS-06:
+    assessor_finding: 4
+    client_claim: 4
+    evidence_tag: Verified

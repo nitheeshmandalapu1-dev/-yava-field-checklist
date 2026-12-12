@@ -1,0 +1,749 @@
+- id: PHY-PER-01
+  domain: physical
+  parameter: perimeter_security
+  parameter_weight: 0.2
+  item_weight: 0.2
+  text: Boundary walls/fences intact with no major breaches
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: PHY-PER-02
+  domain: physical
+  parameter: perimeter_security
+  parameter_weight: 0.2
+  item_weight: 0.2
+  text: Vehicle / pedestrian gates secured and controlled
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: PHY-PER-03
+  domain: physical
+  parameter: perimeter_security
+  parameter_weight: 0.2
+  item_weight: 0.15
+  text: Lighting coverage at perimeter is adequate
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: PHY-PER-04
+  domain: physical
+  parameter: perimeter_security
+  parameter_weight: 0.2
+  item_weight: 0.15
+  text: Critical access points protected by barriers/bollards
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: PHY-PER-05
+  domain: physical
+  parameter: perimeter_security
+  parameter_weight: 0.2
+  item_weight: 0.15
+  text: Evidence of recent perimeter patrol or inspection
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: PHY-PER-06
+  domain: physical
+  parameter: perimeter_security
+  parameter_weight: 0.2
+  item_weight: 0.15
+  text: Emergency breach response plan exists and is understood
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: PHY-SUR-01
+  domain: physical
+  parameter: surveillance_coverage
+  parameter_weight: 0.2
+  item_weight: 0.2
+  text: CCTV covers critical approaches and choke points
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: PHY-SUR-02
+  domain: physical
+  parameter: surveillance_coverage
+  parameter_weight: 0.2
+  item_weight: 0.15
+  text: Blind spots are minimal and documented
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: PHY-SUR-03
+  domain: physical
+  parameter: surveillance_coverage
+  parameter_weight: 0.2
+  item_weight: 0.15
+  text: Video retention is sufficient for investigations
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: PHY-SUR-04
+  domain: physical
+  parameter: surveillance_coverage
+  parameter_weight: 0.2
+  item_weight: 0.2
+  text: Monitoring is active rather than passive only
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: PHY-SUR-05
+  domain: physical
+  parameter: surveillance_coverage
+  parameter_weight: 0.2
+  item_weight: 0.15
+  text: Camera uptime and maintenance are evidenced
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: PHY-SUR-06
+  domain: physical
+  parameter: surveillance_coverage
+  parameter_weight: 0.2
+  item_weight: 0.15
+  text: Time sync / footage retrieval is reliable
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: PHY-ACC-01
+  domain: physical
+  parameter: access_control
+  parameter_weight: 0.15
+  item_weight: 0.2
+  text: Visitor identity verification is enforced
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: PHY-ACC-02
+  domain: physical
+  parameter: access_control
+  parameter_weight: 0.15
+  item_weight: 0.2
+  text: Staff access credentials are controlled
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: PHY-ACC-03
+  domain: physical
+  parameter: access_control
+  parameter_weight: 0.15
+  item_weight: 0.15
+  text: Privileged / sensitive areas are segregated
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: PHY-ACC-04
+  domain: physical
+  parameter: access_control
+  parameter_weight: 0.15
+  item_weight: 0.15
+  text: Access logs are maintained and reviewed
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: PHY-ACC-05
+  domain: physical
+  parameter: access_control
+  parameter_weight: 0.15
+  item_weight: 0.15
+  text: Joiner / mover / leaver process works physically
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: PHY-ACC-06
+  domain: physical
+  parameter: access_control
+  parameter_weight: 0.15
+  item_weight: 0.15
+  text: Tailgating / insider risk countermeasures exist
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: PHY-INF-01
+  domain: physical
+  parameter: infrastructure_condition
+  parameter_weight: 0.15
+  item_weight: 0.2
+  text: Critical physical infrastructure is maintained
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: PHY-INF-02
+  domain: physical
+  parameter: infrastructure_condition
+  parameter_weight: 0.15
+  item_weight: 0.2
+  text: Back-up power / redundancy exists where needed
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: PHY-INF-03
+  domain: physical
+  parameter: infrastructure_condition
+  parameter_weight: 0.15
+  item_weight: 0.2
+  text: Safety systems and alarms are operational
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: PHY-INF-04
+  domain: physical
+  parameter: infrastructure_condition
+  parameter_weight: 0.15
+  item_weight: 0.15
+  text: Secondary fencing/locks/doors are functional
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: PHY-INF-05
+  domain: physical
+  parameter: infrastructure_condition
+  parameter_weight: 0.15
+  item_weight: 0.15
+  text: Flood/fire/weather protections are in place
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: PHY-INF-06
+  domain: physical
+  parameter: infrastructure_condition
+  parameter_weight: 0.15
+  item_weight: 0.1
+  text: Failure points are known and monitored
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: PHY-GUA-01
+  domain: physical
+  parameter: guarding_monitoring
+  parameter_weight: 0.15
+  item_weight: 0.2
+  text: Guard force is present and adequately staffed
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: PHY-GUA-02
+  domain: physical
+  parameter: guarding_monitoring
+  parameter_weight: 0.15
+  item_weight: 0.2
+  text: Post orders / SOPs are available to guards
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: PHY-GUA-03
+  domain: physical
+  parameter: guarding_monitoring
+  parameter_weight: 0.15
+  item_weight: 0.15
+  text: Patrol frequency and coverage are adequate
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: PHY-GUA-04
+  domain: physical
+  parameter: guarding_monitoring
+  parameter_weight: 0.15
+  item_weight: 0.15
+  text: Escalation to management/law enforcement is clear
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: PHY-GUA-05
+  domain: physical
+  parameter: guarding_monitoring
+  parameter_weight: 0.15
+  item_weight: 0.15
+  text: Incident drills / response training are evidenced
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: PHY-GUA-06
+  domain: physical
+  parameter: guarding_monitoring
+  parameter_weight: 0.15
+  item_weight: 0.15
+  text: Shift handover and logging discipline is strong
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: PHY-ENV-01
+  domain: physical
+  parameter: environmental_geo_risk
+  parameter_weight: 0.15
+  item_weight: 0.2
+  text: Site is outside severe conflict/crime hotspot
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: PHY-ENV-02
+  domain: physical
+  parameter: environmental_geo_risk
+  parameter_weight: 0.15
+  item_weight: 0.2
+  text: Weather/flood/terrain exposure is manageable
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: PHY-ENV-03
+  domain: physical
+  parameter: environmental_geo_risk
+  parameter_weight: 0.15
+  item_weight: 0.15
+  text: Utilities/infrastructure around site are reliable
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: PHY-ENV-04
+  domain: physical
+  parameter: environmental_geo_risk
+  parameter_weight: 0.15
+  item_weight: 0.15
+  text: Local community / protest disruption risk is manageable
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: PHY-ENV-05
+  domain: physical
+  parameter: environmental_geo_risk
+  parameter_weight: 0.15
+  item_weight: 0.15
+  text: Transport access remains viable in adverse conditions
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: PHY-ENV-06
+  domain: physical
+  parameter: environmental_geo_risk
+  parameter_weight: 0.15
+  item_weight: 0.15
+  text: Regulatory/security environment is stable enough
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: CYB-VUL-01
+  domain: cyber
+  parameter: vulnerability_severity
+  parameter_weight: 0.25
+  item_weight: 0.2
+  text: Critical vulnerabilities are limited
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: CYB-VUL-02
+  domain: cyber
+  parameter: vulnerability_severity
+  parameter_weight: 0.25
+  item_weight: 0.2
+  text: High vulnerabilities are limited
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: CYB-VUL-03
+  domain: cyber
+  parameter: vulnerability_severity
+  parameter_weight: 0.25
+  item_weight: 0.15
+  text: Exposed admin interfaces are hardened
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: CYB-VUL-04
+  domain: cyber
+  parameter: vulnerability_severity
+  parameter_weight: 0.25
+  item_weight: 0.15
+  text: Unsupported software is minimal
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: CYB-VUL-05
+  domain: cyber
+  parameter: vulnerability_severity
+  parameter_weight: 0.25
+  item_weight: 0.15
+  text: Vuln management process exists and is used
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: CYB-VUL-06
+  domain: cyber
+  parameter: vulnerability_severity
+  parameter_weight: 0.25
+  item_weight: 0.15
+  text: Results are triaged by asset criticality
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: CYB-PAT-01
+  domain: cyber
+  parameter: patch_compliance
+  parameter_weight: 0.15
+  item_weight: 0.25
+  text: Critical patches applied within target SLA
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: CYB-PAT-02
+  domain: cyber
+  parameter: patch_compliance
+  parameter_weight: 0.15
+  item_weight: 0.2
+  text: High patches applied within target SLA
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: CYB-PAT-03
+  domain: cyber
+  parameter: patch_compliance
+  parameter_weight: 0.15
+  item_weight: 0.15
+  text: Patch exceptions are documented and approved
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: CYB-PAT-04
+  domain: cyber
+  parameter: patch_compliance
+  parameter_weight: 0.15
+  item_weight: 0.15
+  text: Patch reporting coverage is complete
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: CYB-PAT-05
+  domain: cyber
+  parameter: patch_compliance
+  parameter_weight: 0.15
+  item_weight: 0.15
+  text: Compensating controls exist for delayed patches
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: CYB-PAT-06
+  domain: cyber
+  parameter: patch_compliance
+  parameter_weight: 0.15
+  item_weight: 0.1
+  text: Operational outages do not block all patching
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: CYB-ATT-01
+  domain: cyber
+  parameter: attack_surface_exposure
+  parameter_weight: 0.2
+  item_weight: 0.2
+  text: Internet-facing services are minimised
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: CYB-ATT-02
+  domain: cyber
+  parameter: attack_surface_exposure
+  parameter_weight: 0.2
+  item_weight: 0.2
+  text: Open ports are justified and documented
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: CYB-ATT-03
+  domain: cyber
+  parameter: attack_surface_exposure
+  parameter_weight: 0.2
+  item_weight: 0.15
+  text: External DNS/subdomain hygiene is strong
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: CYB-ATT-04
+  domain: cyber
+  parameter: attack_surface_exposure
+  parameter_weight: 0.2
+  item_weight: 0.15
+  text: Remote access services are restricted
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: CYB-ATT-05
+  domain: cyber
+  parameter: attack_surface_exposure
+  parameter_weight: 0.2
+  item_weight: 0.15
+  text: Public certificate / tech stack exposure is limited
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: CYB-ATT-06
+  domain: cyber
+  parameter: attack_surface_exposure
+  parameter_weight: 0.2
+  item_weight: 0.15
+  text: Third-party exposed assets are identified
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: CYB-IDE-01
+  domain: cyber
+  parameter: identity_access
+  parameter_weight: 0.15
+  item_weight: 0.2
+  text: MFA is enforced for privileged users
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: CYB-IDE-02
+  domain: cyber
+  parameter: identity_access
+  parameter_weight: 0.15
+  item_weight: 0.2
+  text: MFA is enforced for remote access
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: CYB-IDE-03
+  domain: cyber
+  parameter: identity_access
+  parameter_weight: 0.15
+  item_weight: 0.2
+  text: Privileged accounts are minimised and reviewed
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: CYB-IDE-04
+  domain: cyber
+  parameter: identity_access
+  parameter_weight: 0.15
+  item_weight: 0.15
+  text: Shared/admin credentials are controlled
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: CYB-IDE-05
+  domain: cyber
+  parameter: identity_access
+  parameter_weight: 0.15
+  item_weight: 0.15
+  text: JML process works for digital access
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: CYB-IDE-06
+  domain: cyber
+  parameter: identity_access
+  parameter_weight: 0.15
+  item_weight: 0.1
+  text: Access logging and anomaly review exists
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: CYB-CLO-01
+  domain: cyber
+  parameter: cloud_security
+  parameter_weight: 0.15
+  item_weight: 0.2
+  text: Cloud misconfigurations are limited
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: CYB-CLO-02
+  domain: cyber
+  parameter: cloud_security
+  parameter_weight: 0.15
+  item_weight: 0.15
+  text: Public storage exposure is controlled
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: CYB-CLO-03
+  domain: cyber
+  parameter: cloud_security
+  parameter_weight: 0.15
+  item_weight: 0.2
+  text: Excessive permissions are minimised
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: CYB-CLO-04
+  domain: cyber
+  parameter: cloud_security
+  parameter_weight: 0.15
+  item_weight: 0.15
+  text: Secrets and keys are stored securely
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: CYB-CLO-05
+  domain: cyber
+  parameter: cloud_security
+  parameter_weight: 0.15
+  item_weight: 0.15
+  text: Network segmentation/security groups are hardened
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: CYB-CLO-06
+  domain: cyber
+  parameter: cloud_security
+  parameter_weight: 0.15
+  item_weight: 0.15
+  text: Cloud posture monitoring exists
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: CYB-EXT-01
+  domain: cyber
+  parameter: external_risk_rating
+  parameter_weight: 0.1
+  item_weight: 0.25
+  text: External security rating is above peer average
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: CYB-EXT-02
+  domain: cyber
+  parameter: external_risk_rating
+  parameter_weight: 0.1
+  item_weight: 0.15
+  text: Reputation / blacklist indicators are clean
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: CYB-EXT-03
+  domain: cyber
+  parameter: external_risk_rating
+  parameter_weight: 0.1
+  item_weight: 0.2
+  text: Compromised credentials exposure is limited
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: CYB-EXT-04
+  domain: cyber
+  parameter: external_risk_rating
+  parameter_weight: 0.1
+  item_weight: 0.2
+  text: Leaked services / shadow IT are minimal
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: CYB-EXT-05
+  domain: cyber
+  parameter: external_risk_rating
+  parameter_weight: 0.1
+  item_weight: 0.2
+  text: Certificate hygiene and domain posture are strong
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: OPS-INC-01
+  domain: operational
+  parameter: incident_response_time
+  parameter_weight: 0.2
+  item_weight: 0.2
+  text: Incidents are detected quickly
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: OPS-INC-02
+  domain: operational
+  parameter: incident_response_time
+  parameter_weight: 0.2
+  item_weight: 0.2
+  text: Escalation begins within target time
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: OPS-INC-03
+  domain: operational
+  parameter: incident_response_time
+  parameter_weight: 0.2
+  item_weight: 0.2
+  text: Containment decisions are timely
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: OPS-INC-04
+  domain: operational
+  parameter: incident_response_time
+  parameter_weight: 0.2
+  item_weight: 0.15
+  text: Management notification is timely
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: OPS-INC-05
+  domain: operational
+  parameter: incident_response_time
+  parameter_weight: 0.2
+  item_weight: 0.15
+  text: On-call coverage exists for critical periods
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: OPS-INC-06
+  domain: operational
+  parameter: incident_response_time
+  parameter_weight: 0.2
+  item_weight: 0.1
+  text: Root cause review begins promptly
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: OPS-SOP-01
+  domain: operational
+  parameter: sop_compliance
+  parameter_weight: 0.2
+  item_weight: 0.2
+  text: Documented SOPs exist for critical processes
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: OPS-SOP-02
+  domain: operational
+  parameter: sop_compliance
+  parameter_weight: 0.2
+  item_weight: 0.2
+  text: Teams can demonstrate actual SOP use
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: OPS-SOP-03
+  domain: operational
+  parameter: sop_compliance
+  parameter_weight: 0.2
+  item_weight: 0.15
+  text: Exceptions are logged and approved
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: OPS-SOP-04
+  domain: operational
+  parameter: sop_compliance
+  parameter_weight: 0.2
+  item_weight: 0.15
+  text: Handover/runbook discipline is strong
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: OPS-SOP-05
+  domain: operational
+  parameter: sop_compliance
+  parameter_weight: 0.2
+  item_weight: 0.15
+  text: Audit evidence matches stated procedures
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: OPS-SOP-06
+  domain: operational
+  parameter: sop_compliance
+  parameter_weight: 0.2
+  item_weight: 0.15
+  text: Periodic SOP review/update occurs
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: OPS-MAI-01
+  domain: operational
+  parameter: maintenance_discipline
+  parameter_weight: 0.15
+  item_weight: 0.2
+  text: Preventive maintenance schedule exists
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: OPS-MAI-02
+  domain: operational
+  parameter: maintenance_discipline
+  parameter_weight: 0.15
+  item_weight: 0.2
+  text: Maintenance completion records are reliable
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: OPS-MAI-03
+  domain: operational
+  parameter: maintenance_discipline
+  parameter_weight: 0.15
+  item_weight: 0.15
+  text: Critical issues are escalated quickly
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: OPS-MAI-04
+  domain: operational
+  parameter: maintenance_discipline
+  parameter_weight: 0.15
+  item_weight: 0.15
+  text: Asset register is up to date
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: OPS-MAI-05
+  domain: operational
+  parameter: maintenance_discipline
+  parameter_weight: 0.15
+  item_weight: 0.15
+  text: Deferred maintenance is controlled
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: OPS-MAI-06
+  domain: operational
+  parameter: maintenance_discipline
+  parameter_weight: 0.15
+  item_weight: 0.15
+  text: Third-party maintenance oversight is effective
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: OPS-WOR-01
+  domain: operational
+  parameter: workforce_readiness
+  parameter_weight: 0.15
+  item_weight: 0.2
+  text: Teams have role clarity
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: OPS-WOR-02
+  domain: operational
+  parameter: workforce_readiness
+  parameter_weight: 0.15
+  item_weight: 0.2
+  text: Critical staff are trained for incidents
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: OPS-WOR-03
+  domain: operational
+  parameter: workforce_readiness
+  parameter_weight: 0.15
+  item_weight: 0.2
+  text: Simulation/tabletop exercises occur
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: OPS-WOR-04
+  domain: operational
+  parameter: workforce_readiness
+  parameter_weight: 0.15
+  item_weight: 0.15
+  text: Cross-shift consistency is adequate
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: OPS-WOR-05
+  domain: operational
+  parameter: workforce_readiness
+  parameter_weight: 0.15
+  item_weight: 0.15
+  text: Decision rights during incidents are clear
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: OPS-WOR-06
+  domain: operational
+  parameter: workforce_readiness
+  parameter_weight: 0.15
+  item_weight: 0.1
+  text: Fatigue/overload risk is manageable
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: OPS-VEN-01
+  domain: operational
+  parameter: vendor_dependency
+  parameter_weight: 0.15
+  item_weight: 0.2
+  text: Critical vendors are diversified
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: OPS-VEN-02
+  domain: operational
+  parameter: vendor_dependency
+  parameter_weight: 0.15
+  item_weight: 0.2
+  text: Vendor SLAs are adequate
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: OPS-VEN-03
+  domain: operational
+  parameter: vendor_dependency
+  parameter_weight: 0.15
+  item_weight: 0.2
+  text: Fallback arrangements exist
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: OPS-VEN-04
+  domain: operational
+  parameter: vendor_dependency
+  parameter_weight: 0.15
+  item_weight: 0.15
+  text: Third-party access is controlled
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: OPS-VEN-05
+  domain: operational
+  parameter: vendor_dependency
+  parameter_weight: 0.15
+  item_weight: 0.15
+  text: Vendor financial/operational resilience is known
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: OPS-VEN-06
+  domain: operational
+  parameter: vendor_dependency
+  parameter_weight: 0.15
+  item_weight: 0.1
+  text: Dependency concentration is monitored
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: OPS-BUS-01
+  domain: operational
+  parameter: business_continuity
+  parameter_weight: 0.15
+  item_weight: 0.2
+  text: BCP exists and is current
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: OPS-BUS-02
+  domain: operational
+  parameter: business_continuity
+  parameter_weight: 0.15
+  item_weight: 0.2
+  text: Recovery roles and priorities are defined
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: OPS-BUS-03
+  domain: operational
+  parameter: business_continuity
+  parameter_weight: 0.15
+  item_weight: 0.2
+  text: Restore / recovery tests are evidenced
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: OPS-BUS-04
+  domain: operational
+  parameter: business_continuity
+  parameter_weight: 0.15
+  item_weight: 0.15
+  text: Alternate site / fallback exists where needed
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: OPS-BUS-05
+  domain: operational
+  parameter: business_continuity
+  parameter_weight: 0.15
+  item_weight: 0.15
+  text: Communications plan is workable
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced
+- id: OPS-BUS-06
+  domain: operational
+  parameter: business_continuity
+  parameter_weight: 0.15
+  item_weight: 0.1
+  text: Continuity assumptions are realistic
+  guidance: Enter 0=failed / absent, 3=moderate, 5=strong / evidenced

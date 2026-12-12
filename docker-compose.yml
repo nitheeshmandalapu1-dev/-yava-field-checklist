@@ -1,0 +1,13 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-}
+      FIELD_DATA_DIR: ${FIELD_DATA_DIR:-/code/data}
+    volumes:
+      - field-data:/code/data
+volumes:
+  field-data:

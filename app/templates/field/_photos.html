@@ -1,0 +1,8 @@
+<div id="photos-wrap">
+{% if answer.photos %}<div class="photos">
+{% for name in answer.photos %}<figure><img alt="Evidence photo for {{ check_id }}" src="/field/{{ assessment.id }}/photos/{{ check_id }}/{{ name }}">
+<form method="post" action="/field/{{ assessment.id }}/check/{{ check_id }}/photo/{{ name }}/delete"
+hx-post="/field/{{ assessment.id }}/check/{{ check_id }}/photo/{{ name }}/delete" hx-target="#photos-wrap" hx-swap="outerHTML">
+<button class="secondary" type="submit">Delete photo</button></form></figure>{% endfor %}</div>
+{% else %}<p class="muted">No photos yet for this check.</p>{% endif %}
+<p class="muted small">{{ (answer.photos or [])|length }} photo(s)</p></div>
