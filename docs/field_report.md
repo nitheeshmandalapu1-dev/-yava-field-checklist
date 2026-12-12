@@ -38,10 +38,11 @@
   `config/checklist_v1.yaml` and `docs/score_api.md`.
 
 ## AI use
-- AI (Muse) was used to build the field screens, tests, and this draft from
-  the brief, `checklist_v1.yaml`, `docs/score_api.md`, and
-  `docs/workbook_map.md`. The scoring engine and its tests were not changed.
-  All output was checked by running the full test suite.
+- The field screens and Backend API page were completed by me, with AI
+  assistance. I directed the work from the brief, Vinay's checklist and
+  Prashanth's API docs, reviewed and merged the result, ran all 77 tests,
+  and tested the app and API on my phone. Prashanth's scoring logic and
+  Vinay's checklist are unchanged.
 
 ## Screen-recording checklist (not yet recorded)
 1. Open `/field`, create an asset, fill the setup form.
