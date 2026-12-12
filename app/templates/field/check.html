@@ -1,0 +1,66 @@
+{% extends "field/base.html" %}{% block title %}{{ item.id }} · YAVA Field Checklist{% endblock %}{% block content %}
+<p><a href="/field/{{ assessment.id }}/domains">← Domains</a>
+<span class="pill chip-domain chip-{{ item.domain }}">{{ item.domain|title }}</span>
+<span class="pill">{{ item.parameter.replace('_',' ')|title }}</span></p>
+<h1>{{ item.id }}</h1>
+<p class="lede">Check {{ param_pos }} of {{ param_total }} in this parameter · {{ idx+1 }} of {{ total }} overall · {{ done_count }} complete</p>
+<div class="bar" role="progressbar" aria-valuenow="{{ done_count }}" aria-valuemin="0" aria-valuemax="{{ total }}" aria-label="Overall progress">
+<i style="width:{{ (100 * done_count / total)|round(1) if total else 0 }}%"></i></div>
+
+<section class="card"><h2 style="font-size:1.25rem;line-height:1.35">{{ item.text }}</h2>
+<details class="guidance"><summary>Guidance</summary><p>{{ item.guidance }}</p></details>
+
+<form id="check-form" method="post" action="/field/{{ assessment.id }}/check/{{ item.id }}/save"
+hx-post="/field/{{ assessment.id }}/check/{{ item.id }}/save" hx-target="#save-status" hx-swap="outerHTML" hx-trigger="change">
+<fieldset><legend>Assessor finding (0–5)</legend><div class="ratings">
+{% for n in range(6) %}<label><input type="radio" name="assessor_finding" value="{{ n }}"
+{% if answer.assessor_finding is not none and answer.assessor_finding|float == n %}checked{% endif %}><span>{{ n }}</span></label>{% endfor %}
+</div><div class="rating-scale"><span>0 · Failed / absent</span><span>3 · Moderate</span><span>5 · Strong</span></div></fieldset>
+
+<fieldset><legend>Evidence tag</legend><div class="chips" id="evidence-tag">
+<label><input type="radio" name="evidence_tag" value="" {% if not answer.evidence_tag %}checked{% endif %}><span>— choose —</span></label>
+{% for t in tags %}<label><input type="radio" name="evidence_tag" value="{{ t }}" {% if answer.evidence_tag==t %}checked{% endif %}><span>{{ t }}</span></label>{% endfor %}
+</div></fieldset>
+
+<div id="claim-wrap"><fieldset><legend>Client claim (0–5) — required for Client-supplied and Unverified</legend>
+<div class="ratings">
+<label><input type="radio" name="client_claim" value="" {% if answer.client_claim is none %}checked{% endif %}><span>—</span></label>
+{% for n in range(6) %}<label><input type="radio" name="client_claim" value="{{ n }}"
+{% if answer.client_claim is not none and answer.client_claim|float == n %}checked{% endif %}><span>{{ n }}</span></label>{% endfor %}
+</div><div class="rating-scale"><span>0 · Failed / absent</span><span>5 · Strong</span></div></fieldset></div>
+
+<label>Note <textarea name="note" rows="4" placeholder="What did you see on site?">{{ answer.note or '' }}</textarea></label>
+<p><button class="block" type="submit">Save</button></p></form>
+{% include "field/_saved.html" %}
+</section>
+
+<section class="card"><h2>Photos</h2><p class="muted small">Photos are shrunk on your phone before upload, so they stay small on a weak signal.</p>
+{% set check_id=item.id %}{% include "field/_photos.html" %}
+<form id="photo-form" method="post" enctype="multipart/form-data" action="/field/{{ assessment.id }}/check/{{ item.id }}/photo"
+hx-post="/field/{{ assessment.id }}/check/{{ item.id }}/photo" hx-target="#photos-wrap" hx-swap="outerHTML" hx-encoding="multipart/form-data">
+<label>Add photo <input id="photo-input" type="file" name="photo" accept="image/*" capture="environment"></label>
+<p><button class="block secondary" type="submit">Upload photo</button></p></form></section>
+
+<nav class="nav">{% if prev_id %}<a class="btn secondary" href="/field/{{ assessment.id }}/check/{{ prev_id }}">← Back</a>{% else %}<span></span>{% endif %}
+{% if next_id %}<a class="btn" href="/field/{{ assessment.id }}/check/{{ next_id }}">Next →</a>
+{% else %}<a class="btn" href="/field/{{ assessment.id }}/summary">Summary →</a>{% endif %}</nav>
+<script>
+// Shrink photos on the phone (max 1280px, JPEG ~0.8) before upload; without JS the original file uploads.
+document.getElementById('photo-form').addEventListener('submit',async e=>{
+ const input=document.getElementById('photo-input'),file=input.files[0];
+ if(!file||!window.DataTransfer||!document.createElement('canvas').toBlob)return;
+ e.preventDefault();
+ try{const img=await createImageBitmap(file),s=Math.min(1,1280/Math.max(img.width,img.height));
+ const c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);
+ c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+ const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',0.8));
+ if(blob){const dt=new DataTransfer();dt.items.add(new File([blob],'photo.jpg',{type:'image/jpeg'}));input.files=dt.files;}
+ }catch(_){}
+ if(window.htmx){htmx.trigger(e.target,'submit')}else{e.target.submit()}
+},{once:false});
+const claim=document.getElementById('claim-wrap');
+function toggleClaim(){const t=document.querySelector('input[name="evidence_tag"]:checked');
+ claim.style.display=(t&&['Client-supplied','Unverified'].includes(t.value))?'':'none'}
+document.querySelectorAll('input[name="evidence_tag"]').forEach(r=>r.addEventListener('change',toggleClaim));
+toggleClaim();
+</script>{% endblock %}

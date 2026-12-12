@@ -1,0 +1,8 @@
+<div id="save-status" aria-live="polite">
+<div class="saved"><span class="tick" aria-hidden="true">✓</span>
+<span>Saved{% if answer.updated_at %} <span class="muted small">{{ answer.updated_at }}</span>{% endif %}</span>
+<span class="pill grade-{{ result.grade|lower }}">TRS {{ '%.1f'|format(result.trs) }} · {{ result.grade }}</span>
+<span class="muted">{{ result.rated }}/{{ result.total }} rated</span></div>
+{% if answer.evidence_tag and not complete %}<p class="warn">Saved, but incomplete — it counts as unrated (0 in workbook mode) until the required rating is added.</p>{% endif %}
+{% if result.rated < result.total %}<p class="muted small">Unrated checks count as 0 in workbook mode.</p>{% endif %}
+</div>

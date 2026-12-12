@@ -1,0 +1,55 @@
+{% extends "field/base.html" %}{% block title %}Summary · {{ assessment.facility.name }}{% endblock %}{% block content %}
+<section class="hero"><p class="eyebrow">Summary</p>
+<div class="hero-flex">
+<div class="ring" style="--p:{{ (100 * result.rated / result.total)|round(1) if result.total else 0 }}" role="img"
+aria-label="{{ result.rated }} of {{ result.total }} checks rated">
+<div class="ring-in"><b>{{ '%.1f'|format(result.trs) }}</b><small>TRS</small></div></div>
+<div style="flex:1;min-width:200px"><h1 style="margin:0">{{ assessment.facility.name }}</h1>
+<p style="margin:8px 0"><span class="pill grade-{{ result.grade|lower }}"><span class="dot"></span>{{ result.grade }}</span></p>
+<p class="muted" style="margin:0">Dominant driver: {{ result.dominant_driver }}</p></div></div>
+<div class="stats">
+<div class="stat"><small>Grade</small><b>{{ result.grade }}</b></div>
+<div class="stat"><small>Control</small><b>{{ '%.1f'|format(result.control_score) }}</b></div>
+<div class="stat"><small>Rated</small><b>{{ result.rated }}/{{ result.total }} rated</b></div>
+<div class="stat"><small>Complete</small><b>{{ done_count }}</b></div></div></section>
+
+{% if result.rated < result.total %}<p class="warn">Incomplete: unrated checks count as 0 in workbook mode.</p>{% endif %}
+{% if result.incomplete_ids %}<p class="warn">{{ result.incomplete_ids|length }} saved answer(s) are incomplete and count as unrated.</p>{% endif %}
+
+{% for d in domains %}<section class="card domain domain-{{ d.name }}">
+<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
+<h2 style="margin:0"><span class="pill chip-domain chip-{{ d.name }}">{{ d.label }}</span></h2>
+<span class="muted">{{ d.done }}/{{ d.total }} complete</span></div>
+<div class="bar"><i style="width:{{ (100 * d.done / d.total)|round(1) if d.total else 0 }}%"></i></div>
+<p class="muted" style="margin:2px 0 8px">Control {{ '%.2f'|format(d.control) }} · Risk {{ '%.2f'|format(d.risk) }}</p>
+<table><tr><th>Parameter</th><th>Score</th><th>Progress</th></tr>
+{% for p in d.params %}<tr><td>{{ p.label }}</td><td><b>{{ '%.2f'|format(p.score) }}</b></td><td>{{ p.done }}/{{ p.total }}</td></tr>{% endfor %}</table></section>{% endfor %}
+
+<section class="card"><h2>Evidence</h2>
+<div class="chips">{% for t,n in result.evidence_counts.items() %}
+<span class="pill">{{ t }} · {{ n }}</span>{% endfor %}</div></section>
+
+<section class="card"><h2>Financials (USD)</h2><table>
+<tr><td>Likelihood</td><td><b>{{ '%.4f'|format(result.likelihood) }}</b></td></tr>
+<tr><td>Exposure factor</td><td><b>{{ '%.4f'|format(result.exposure) }}</b></td></tr>
+<tr><td>Downtime cost</td><td><b>{{ '{:,.2f}'.format(result.downtime_cost) }}</b></td></tr>
+<tr><td>Estimated impact</td><td><b>{{ '{:,.2f}'.format(result.impact) }}</b></td></tr>
+<tr><td>Expected loss value</td><td><b>{{ '{:,.2f}'.format(result.elv) }}</b></td></tr></table>
+<h3>Guidance</h3><p>Premium: {{ result.premium_guidance }}</p>
+<p>Deductible: {{ result.deductible_guidance }}</p>
+<p>Required conditions: {{ result.required_conditions }}</p></section>
+
+<section class="card"><p class="eyebrow">Backend API</p>
+<h2>Show Prashanth the API behind this score</h2>
+<p class="muted">This summary is scored by the same engine as <code>POST /score</code>. Open the API tab for the contract, a live payload for this asset, and Swagger docs.</p>
+<div class="btn-row"><a class="btn" href="/field/api?assessment={{ assessment.id }}">Backend API</a>
+<a class="btn secondary" href="/docs">Open /docs</a></div></section>
+
+<section class="card"><h2>Unrated checks ({{ unrated|length }})</h2>
+{% if unrated %}{% for i in unrated %}
+<a class="param-row" href="/field/{{ assessment.id }}/check/{{ i.id }}">
+<span class="grow"><b>{{ i.id }}</b><br><span class="muted small">{{ i.text }}</span></span>
+<span class="chev" aria-hidden="true">›</span></a>{% endfor %}
+{% else %}<p class="ok">All checks are rated. ✓</p>{% endif %}</section>
+<p><a class="btn secondary block" href="/field/{{ assessment.id }}/domains">Back to domains</a></p>
+{% endblock %}

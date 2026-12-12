@@ -1,0 +1,433 @@
+name: weak_evidence
+description: 'Evidence version of the weak dataset: same findings, with evidence tags
+  and client claims added.'
+based_on: config/datasets/weak.yaml
+answers:
+  PHY-PER-01:
+    assessor_finding: 2
+    client_claim: 5
+    evidence_tag: Client-supplied
+  PHY-PER-02:
+    assessor_finding: 2
+    client_claim: 5
+    evidence_tag: Client-supplied
+  PHY-PER-03:
+    assessor_finding: 2
+    client_claim: 5
+    evidence_tag: Client-supplied
+  PHY-PER-04:
+    assessor_finding: 0
+    client_claim: null
+    evidence_tag: Missing
+  PHY-PER-05:
+    assessor_finding: 2
+    client_claim: 5
+    evidence_tag: Client-supplied
+  PHY-PER-06:
+    assessor_finding: 1
+    client_claim: 4
+    evidence_tag: Client-supplied
+  PHY-SUR-01:
+    assessor_finding: 1
+    client_claim: 4
+    evidence_tag: Unverified
+  PHY-SUR-02:
+    assessor_finding: 1
+    client_claim: 4
+    evidence_tag: Client-supplied
+  PHY-SUR-03:
+    assessor_finding: 1
+    client_claim: 4
+    evidence_tag: Client-supplied
+  PHY-SUR-04:
+    assessor_finding: 2
+    client_claim: null
+    evidence_tag: Missing
+  PHY-SUR-05:
+    assessor_finding: 1
+    client_claim: 4
+    evidence_tag: Client-supplied
+  PHY-SUR-06:
+    assessor_finding: 1
+    client_claim: 4
+    evidence_tag: Client-supplied
+  PHY-ACC-01:
+    assessor_finding: 1
+    client_claim: 4
+    evidence_tag: Client-supplied
+  PHY-ACC-02:
+    assessor_finding: 2
+    client_claim: null
+    evidence_tag: Missing
+  PHY-ACC-03:
+    assessor_finding: 1
+    client_claim: 4
+    evidence_tag: Client-supplied
+  PHY-ACC-04:
+    assessor_finding: 1
+    client_claim: 4
+    evidence_tag: Unverified
+  PHY-ACC-05:
+    assessor_finding: 2
+    client_claim: 5
+    evidence_tag: Client-supplied
+  PHY-ACC-06:
+    assessor_finding: 1
+    client_claim: 4
+    evidence_tag: Client-supplied
+  PHY-INF-01:
+    assessor_finding: 1
+    client_claim: null
+    evidence_tag: Missing
+  PHY-INF-02:
+    assessor_finding: 1
+    client_claim: null
+    evidence_tag: Missing
+  PHY-INF-03:
+    assessor_finding: 2
+    client_claim: 5
+    evidence_tag: Client-supplied
+  PHY-INF-04:
+    assessor_finding: 2
+    client_claim: 5
+    evidence_tag: Client-supplied
+  PHY-INF-05:
+    assessor_finding: 2
+    client_claim: 5
+    evidence_tag: Client-supplied
+  PHY-INF-06:
+    assessor_finding: 2
+    client_claim: null
+    evidence_tag: Missing
+  PHY-GUA-01:
+    assessor_finding: 2
+    client_claim: 5
+    evidence_tag: Client-supplied
+  PHY-GUA-02:
+    assessor_finding: 2
+    client_claim: 5
+    evidence_tag: Client-supplied
+  PHY-GUA-03:
+    assessor_finding: 2
+    client_claim: 5
+    evidence_tag: Unverified
+  PHY-GUA-04:
+    assessor_finding: 2
+    client_claim: 5
+    evidence_tag: Client-supplied
+  PHY-GUA-05:
+    assessor_finding: 0
+    client_claim: 3
+    evidence_tag: Client-supplied
+  PHY-GUA-06:
+    assessor_finding: 1
+    client_claim: null
+    evidence_tag: Missing
+  PHY-ENV-01:
+    assessor_finding: 0
+    client_claim: 3
+    evidence_tag: Client-supplied
+  PHY-ENV-02:
+    assessor_finding: 1
+    client_claim: 4
+    evidence_tag: Client-supplied
+  PHY-ENV-03:
+    assessor_finding: 1
+    client_claim: 4
+    evidence_tag: Client-supplied
+  PHY-ENV-04:
+    assessor_finding: 1
+    client_claim: null
+    evidence_tag: Missing
+  PHY-ENV-05:
+    assessor_finding: 1
+    client_claim: 4
+    evidence_tag: Client-supplied
+  PHY-ENV-06:
+    assessor_finding: 1
+    client_claim: 4
+    evidence_tag: Unverified
+  CYB-VUL-01:
+    assessor_finding: 1
+    client_claim: 4
+    evidence_tag: Client-supplied
+  CYB-VUL-02:
+    assessor_finding: 2
+    client_claim: 5
+    evidence_tag: Client-supplied
+  CYB-VUL-03:
+    assessor_finding: 0
+    client_claim: null
+    evidence_tag: Missing
+  CYB-VUL-04:
+    assessor_finding: 0
+    client_claim: null
+    evidence_tag: Missing
+  CYB-VUL-05:
+    assessor_finding: 0
+    client_claim: 3
+    evidence_tag: Client-supplied
+  CYB-VUL-06:
+    assessor_finding: 1
+    client_claim: 4
+    evidence_tag: Client-supplied
+  CYB-PAT-01:
+    assessor_finding: 0
+    client_claim: 3
+    evidence_tag: Client-supplied
+  CYB-PAT-02:
+    assessor_finding: 0
+    client_claim: null
+    evidence_tag: Missing
+  CYB-PAT-03:
+    assessor_finding: 2
+    client_claim: 5
+    evidence_tag: Client-supplied
+  CYB-PAT-04:
+    assessor_finding: 1
+    client_claim: 4
+    evidence_tag: Client-supplied
+  CYB-PAT-05:
+    assessor_finding: 0
+    client_claim: 3
+    evidence_tag: Unverified
+  CYB-PAT-06:
+    assessor_finding: 1
+    client_claim: 4
+    evidence_tag: Client-supplied
+  CYB-ATT-01:
+    assessor_finding: 1
+    client_claim: 4
+    evidence_tag: Client-supplied
+  CYB-ATT-02:
+    assessor_finding: 1
+    client_claim: null
+    evidence_tag: Missing
+  CYB-ATT-03:
+    assessor_finding: 0
+    client_claim: 3
+    evidence_tag: Client-supplied
+  CYB-ATT-04:
+    assessor_finding: 1
+    client_claim: 4
+    evidence_tag: Client-supplied
+  CYB-ATT-05:
+    assessor_finding: 0
+    client_claim: 3
+    evidence_tag: Client-supplied
+  CYB-ATT-06:
+    assessor_finding: 0
+    client_claim: null
+    evidence_tag: Missing
+  CYB-IDE-01:
+    assessor_finding: 2
+    client_claim: 5
+    evidence_tag: Client-supplied
+  CYB-IDE-02:
+    assessor_finding: 2
+    client_claim: 5
+    evidence_tag: Unverified
+  CYB-IDE-03:
+    assessor_finding: 0
+    client_claim: 3
+    evidence_tag: Client-supplied
+  CYB-IDE-04:
+    assessor_finding: 1
+    client_claim: 4
+    evidence_tag: Client-supplied
+  CYB-IDE-05:
+    assessor_finding: 1
+    client_claim: null
+    evidence_tag: Missing
+  CYB-IDE-06:
+    assessor_finding: 0
+    client_claim: null
+    evidence_tag: Missing
+  CYB-CLO-01:
+    assessor_finding: 0
+    client_claim: 3
+    evidence_tag: Client-supplied
+  CYB-CLO-02:
+    assessor_finding: 1
+    client_claim: 4
+    evidence_tag: Client-supplied
+  CYB-CLO-03:
+    assessor_finding: 0
+    client_claim: 3
+    evidence_tag: Client-supplied
+  CYB-CLO-04:
+    assessor_finding: 0
+    client_claim: null
+    evidence_tag: Missing
+  CYB-CLO-05:
+    assessor_finding: 1
+    client_claim: 4
+    evidence_tag: Client-supplied
+  CYB-CLO-06:
+    assessor_finding: 1
+    client_claim: 4
+    evidence_tag: Client-supplied
+  CYB-EXT-01:
+    assessor_finding: 2
+    client_claim: 5
+    evidence_tag: Unverified
+  CYB-EXT-02:
+    assessor_finding: 1
+    client_claim: 4
+    evidence_tag: Client-supplied
+  CYB-EXT-03:
+    assessor_finding: 1
+    client_claim: 4
+    evidence_tag: Client-supplied
+  CYB-EXT-04:
+    assessor_finding: 0
+    client_claim: null
+    evidence_tag: Missing
+  CYB-EXT-05:
+    assessor_finding: 0
+    client_claim: 3
+    evidence_tag: Client-supplied
+  OPS-INC-01:
+    assessor_finding: 2
+    client_claim: 5
+    evidence_tag: Client-supplied
+  OPS-INC-02:
+    assessor_finding: 2
+    client_claim: 5
+    evidence_tag: Client-supplied
+  OPS-INC-03:
+    assessor_finding: 1
+    client_claim: null
+    evidence_tag: Missing
+  OPS-INC-04:
+    assessor_finding: 2
+    client_claim: 5
+    evidence_tag: Client-supplied
+  OPS-INC-05:
+    assessor_finding: 1
+    client_claim: 4
+    evidence_tag: Unverified
+  OPS-INC-06:
+    assessor_finding: 1
+    client_claim: 4
+    evidence_tag: Client-supplied
+  OPS-SOP-01:
+    assessor_finding: 1
+    client_claim: 4
+    evidence_tag: Client-supplied
+  OPS-SOP-02:
+    assessor_finding: 1
+    client_claim: null
+    evidence_tag: Missing
+  OPS-SOP-03:
+    assessor_finding: 1
+    client_claim: null
+    evidence_tag: Missing
+  OPS-SOP-04:
+    assessor_finding: 1
+    client_claim: 4
+    evidence_tag: Client-supplied
+  OPS-SOP-05:
+    assessor_finding: 1
+    client_claim: 4
+    evidence_tag: Client-supplied
+  OPS-SOP-06:
+    assessor_finding: 1
+    client_claim: 4
+    evidence_tag: Client-supplied
+  OPS-MAI-01:
+    assessor_finding: 1
+    client_claim: null
+    evidence_tag: Missing
+  OPS-MAI-02:
+    assessor_finding: 1
+    client_claim: 4
+    evidence_tag: Client-supplied
+  OPS-MAI-03:
+    assessor_finding: 1
+    client_claim: 4
+    evidence_tag: Client-supplied
+  OPS-MAI-04:
+    assessor_finding: 0
+    client_claim: 3
+    evidence_tag: Unverified
+  OPS-MAI-05:
+    assessor_finding: 2
+    client_claim: 5
+    evidence_tag: Client-supplied
+  OPS-MAI-06:
+    assessor_finding: 1
+    client_claim: 4
+    evidence_tag: Client-supplied
+  OPS-WOR-01:
+    assessor_finding: 1
+    client_claim: null
+    evidence_tag: Missing
+  OPS-WOR-02:
+    assessor_finding: 0
+    client_claim: 3
+    evidence_tag: Client-supplied
+  OPS-WOR-03:
+    assessor_finding: 2
+    client_claim: 5
+    evidence_tag: Client-supplied
+  OPS-WOR-04:
+    assessor_finding: 2
+    client_claim: 5
+    evidence_tag: Client-supplied
+  OPS-WOR-05:
+    assessor_finding: 0
+    client_claim: null
+    evidence_tag: Missing
+  OPS-WOR-06:
+    assessor_finding: 0
+    client_claim: 3
+    evidence_tag: Client-supplied
+  OPS-VEN-01:
+    assessor_finding: 0
+    client_claim: 3
+    evidence_tag: Unverified
+  OPS-VEN-02:
+    assessor_finding: 1
+    client_claim: 4
+    evidence_tag: Client-supplied
+  OPS-VEN-03:
+    assessor_finding: 0
+    client_claim: 3
+    evidence_tag: Client-supplied
+  OPS-VEN-04:
+    assessor_finding: 0
+    client_claim: null
+    evidence_tag: Missing
+  OPS-VEN-05:
+    assessor_finding: 1
+    client_claim: null
+    evidence_tag: Missing
+  OPS-VEN-06:
+    assessor_finding: 1
+    client_claim: 4
+    evidence_tag: Client-supplied
+  OPS-BUS-01:
+    assessor_finding: 0
+    client_claim: 3
+    evidence_tag: Client-supplied
+  OPS-BUS-02:
+    assessor_finding: 1
+    client_claim: 4
+    evidence_tag: Client-supplied
+  OPS-BUS-03:
+    assessor_finding: 1
+    client_claim: null
+    evidence_tag: Missing
+  OPS-BUS-04:
+    assessor_finding: 0
+    client_claim: 3
+    evidence_tag: Client-supplied
+  OPS-BUS-05:
+    assessor_finding: 1
+    client_claim: 4
+    evidence_tag: Client-supplied
+  OPS-BUS-06:
+    assessor_finding: 1
+    client_claim: 4
+    evidence_tag: Unverified
