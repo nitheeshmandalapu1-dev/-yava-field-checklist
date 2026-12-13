@@ -95,8 +95,8 @@ def test_summary_golden_all_threes(client):
                     for i in field.checklist()}
     field.save_assessment(a)
     result = field.score_assessment(field.load_assessment(aid))
-    assert result["trs"] == pytest.approx(40.0)
-    assert result["grade"] == "Moderate"
+    assert result["summary"]["trs"] == pytest.approx(40.0)
+    assert result["summary"]["grade"] == "Moderate"
     page = client.get(f"/field/{aid}/summary")
     assert page.status_code == 200
     assert "40.0" in page.text and "Moderate" in page.text
@@ -171,3 +171,127 @@ def test_api_endpoints_still_work(client):
     body = client.post("/score", json=payload).json()
     assert body["summary"]["trs"] == pytest.approx(40.0)
     assert body["summary"]["grade"] == "Moderate"
+
+
+def _all_threes(client):
+    aid = create(client)
+    a = field.load_assessment(aid)
+    a["answers"] = {i["id"]: {"assessor_finding": 3, "client_claim": None,
+                              "evidence_tag": "Observed", "note": "", "photos": []}
+                    for i in field.checklist()}
+    field.save_assessment(a)
+    return aid, field.load_assessment(aid)
+
+
+def test_field_score_matches_post_score_corrected_all_threes(client):
+    """Screens must show exactly POST /score (corrected) via score_payload().
+
+    This older copy's corrected golden is TRS 40 / Moderate /
+    ELV 984305.39 / driver Physical. Prashanth's team-repo golden
+    (ELV 1,228,703.18, driver "Tie") comes from the newer engine there and
+    must not be hard-coded here.
+    """
+    aid, a = _all_threes(client)
+    payload = field._assessment_payload(a)
+    assert payload["mode"] == "corrected"
+    assert len(payload["answers"]) == 107
+    api = client.post("/score", json=payload)
+    assert api.status_code == 200
+    body = api.json()
+    result = field.score_assessment(a)
+    for section in ("summary", "domains", "financials", "guidance",
+                    "completeness", "evidence"):
+        assert result[section] == body[section], section
+    assert result["mode"] == "corrected"
+    assert result["summary"]["trs"] == pytest.approx(40.0)
+    assert result["summary"]["grade"] == "Moderate"
+    assert result["financials"]["expected_loss_value"] == pytest.approx(984305.39)
+    assert result["summary"]["dominant_driver"] == "Physical"
+    # API showcase curl/payload also sends corrected mode.
+    page = client.get(f"/field/api?assessment={aid}").text
+    assert '"mode": "corrected"' in page
+    assert "984,305.39" in page
+
+
+def test_incomplete_answers_omitted_missing_included(client):
+    aid = create(client)
+    a = field.load_assessment(aid)
+    a["answers"] = {
+        "PHY-PER-01": {"assessor_finding": 5, "client_claim": None,
+                       "evidence_tag": "Client-supplied", "note": "", "photos": []},
+        "PHY-PER-02": {"assessor_finding": None, "client_claim": None,
+                       "evidence_tag": "Missing", "note": "", "photos": []},
+    }
+    field.save_assessment(a)
+    payload = field._assessment_payload(field.load_assessment(aid))
+    assert payload["mode"] == "corrected"
+    assert set(payload["answers"]) == {"PHY-PER-02"}  # incomplete omitted
+    result = field.score_assessment(field.load_assessment(aid))
+    assert result["incomplete_ids"] == ["PHY-PER-01"]
+    assert result["missing_ids"] == ["PHY-PER-02"]
+    assert result["completeness"]["rated"] == 0
+
+
+def test_untouched_assessment_shows_not_started(client):
+    aid = create(client)
+    for url in ("/field", f"/field/{aid}/domains", f"/field/{aid}/summary",
+                f"/field/api?assessment={aid}",
+                f"/field/{aid}/check/PHY-PER-01"):
+        page = client.get(url)
+        assert page.status_code == 200, url
+        assert "Not started" in page.text, url
+        assert "TRS 100" not in page.text, url
+        assert "pill grade-critical" not in page.text, url  # asset type is "Critical Infrastructure"
+    # Once one check is rated, the live TRS/grade appears.
+    client.post(f"/field/{aid}/check/PHY-PER-01/save",
+                data={"assessor_finding": "3", "client_claim": "",
+                      "evidence_tag": "Observed", "note": ""},
+                headers={"HX-Request": "true"})
+    page = client.get(f"/field/{aid}/domains").text
+    assert "TRS" in page and "1/107 rated" in page
+
+
+def test_summary_shows_elv_and_required_conditions(client):
+    aid, _ = _all_threes(client)
+    page = client.get(f"/field/{aid}/summary").text
+    assert "Expected loss value (ELV)" in page
+    assert "984,305.39" in page
+    assert "Required conditions:" in page
+    assert "Perimeter hardening, surveillance and access upgrades" in page
+    # This copy's engine provides no confidence; none is invented.
+    assert "Confidence:" not in page
+
+
+def test_summary_shows_confidence_when_score_payload_provides_it(client, monkeypatch):
+    aid, _ = _all_threes(client)
+    real = field.score_payload
+
+    def with_confidence(payload):
+        result = real(payload)
+        result["evidence"] = {**(result["evidence"] or {}), "confidence": 0.87}
+        return result
+
+    monkeypatch.setattr(field, "score_payload", with_confidence)
+    page = client.get(f"/field/{aid}/summary").text
+    assert "Confidence:" in page and "0.87" in page
+
+
+@pytest.mark.parametrize("filename", [
+    "..", "../secret.txt", "..\\secret.txt", "a/b.jpg", "a\\b.jpg",
+    ".hidden.jpg", "a..b.jpg", "photo name.jpg",
+])
+def test_photo_plain_name_guard(filename):
+    with pytest.raises(field.HTTPException) as exc:
+        field._photo_path("abc123", "PHY-PER-01", filename)
+    assert exc.value.status_code == 404
+
+
+@pytest.mark.parametrize("suffix", [
+    "..%2F..%2Fsecret.txt", "..%5C..%5Csecret.txt", "%2E%2E",
+    "a%2Fb.jpg", "..%2Fassessments%2Fx.json",
+])
+def test_photo_traversal_urls_rejected(client, suffix):
+    aid = create(client)
+    assert client.get(f"/field/{aid}/photos/PHY-PER-01/{suffix}").status_code == 404
+    assert client.post(
+        f"/field/{aid}/check/PHY-PER-01/photo/{suffix}/delete").status_code == 404

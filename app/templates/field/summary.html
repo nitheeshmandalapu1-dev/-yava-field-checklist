@@ -1,47 +1,53 @@
 {% extends "field/base.html" %}{% block title %}Summary · {{ assessment.facility.name }}{% endblock %}{% block content %}
 <section class="hero"><p class="eyebrow">Summary</p>
 <div class="hero-flex">
-<div class="ring" style="--p:{{ (100 * result.rated / result.total)|round(1) if result.total else 0 }}" role="img"
-aria-label="{{ result.rated }} of {{ result.total }} checks rated">
-<div class="ring-in"><b>{{ '%.1f'|format(result.trs) }}</b><small>TRS</small></div></div>
+<div class="ring" style="--p:{{ (100 * result.completeness.rated / result.completeness.total)|round(1) if result.completeness.total else 0 }}" role="img"
+aria-label="{{ result.completeness.rated }} of {{ result.completeness.total }} checks rated">
+<div class="ring-in">{% if result.completeness.rated == 0 %}<b>—</b><small>Not started</small>{% else %}<b>{{ '%.1f'|format(result.summary.trs) }}</b><small>TRS</small>{% endif %}</div></div>
 <div style="flex:1;min-width:200px"><h1 style="margin:0">{{ assessment.facility.name }}</h1>
-<p style="margin:8px 0"><span class="pill grade-{{ result.grade|lower }}"><span class="dot"></span>{{ result.grade }}</span></p>
-<p class="muted" style="margin:0">Dominant driver: {{ result.dominant_driver }}</p></div></div>
+<p style="margin:8px 0">{% if result.completeness.rated == 0 %}<span class="pill"><span class="dot"></span>Not started</span>{% else %}<span class="pill grade-{{ result.summary.grade|lower }}"><span class="dot"></span>{{ result.summary.grade }}</span>{% endif %}</p>
+<p class="muted" style="margin:0">{% if result.completeness.rated == 0 %}Not started — rate a check to see the live score.{% else %}Dominant driver: {{ result.summary.dominant_driver }}{% endif %}</p></div></div>
 <div class="stats">
-<div class="stat"><small>Grade</small><b>{{ result.grade }}</b></div>
-<div class="stat"><small>Control</small><b>{{ '%.1f'|format(result.control_score) }}</b></div>
-<div class="stat"><small>Rated</small><b>{{ result.rated }}/{{ result.total }} rated</b></div>
+<div class="stat"><small>Grade</small><b>{% if result.completeness.rated == 0 %}Not started{% else %}{{ result.summary.grade }}{% endif %}</b></div>
+<div class="stat"><small>Control</small><b>{% if result.completeness.rated == 0 %}—{% else %}{{ '%.1f'|format(result.summary.control_score) }}{% endif %}</b></div>
+<div class="stat"><small>Rated</small><b>{{ result.completeness.rated }}/{{ result.completeness.total }} rated</b></div>
 <div class="stat"><small>Complete</small><b>{{ done_count }}</b></div></div></section>
 
-{% if result.rated < result.total %}<p class="warn">Incomplete: unrated checks count as 0 in workbook mode.</p>{% endif %}
+{% if result.completeness.rated < result.completeness.total %}<p class="warn">Incomplete: unrated checks count as 0 until they are rated.</p>{% endif %}
 {% if result.incomplete_ids %}<p class="warn">{{ result.incomplete_ids|length }} saved answer(s) are incomplete and count as unrated.</p>{% endif %}
+
+<section class="card"><p class="eyebrow">Expected loss value (ELV)</p>
+<h2>{{ '{:,.2f}'.format(result.financials.expected_loss_value) }} {{ result.financials.currency }}</h2>
+<p><b>Required conditions:</b> {{ result.guidance.required_conditions }}</p>
+{% if result.confidence is defined and result.confidence is not none %}<p><b>Confidence:</b> {% if result.confidence is mapping %}{% for k, v in result.confidence.items() %}{{ k }}: {{ v }}{% if not loop.last %} · {% endif %}{% endfor %}{% else %}{{ result.confidence }}{% endif %}</p>{% endif %}
+</section>
 
 {% for d in domains %}<section class="card domain domain-{{ d.name }}">
 <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
 <h2 style="margin:0"><span class="pill chip-domain chip-{{ d.name }}">{{ d.label }}</span></h2>
 <span class="muted">{{ d.done }}/{{ d.total }} complete</span></div>
 <div class="bar"><i style="width:{{ (100 * d.done / d.total)|round(1) if d.total else 0 }}%"></i></div>
-<p class="muted" style="margin:2px 0 8px">Control {{ '%.2f'|format(d.control) }} · Risk {{ '%.2f'|format(d.risk) }}</p>
+<p class="muted" style="margin:2px 0 8px">{% if result.completeness.rated == 0 %}Not started{% else %}Control {{ '%.2f'|format(d.control) }} · Risk {{ '%.2f'|format(d.risk) }}{% endif %}</p>
 <table><tr><th>Parameter</th><th>Score</th><th>Progress</th></tr>
-{% for p in d.params %}<tr><td>{{ p.label }}</td><td><b>{{ '%.2f'|format(p.score) }}</b></td><td>{{ p.done }}/{{ p.total }}</td></tr>{% endfor %}</table></section>{% endfor %}
+{% for p in d.params %}<tr><td>{{ p.label }}</td><td><b>{% if result.completeness.rated == 0 %}—{% else %}{{ '%.2f'|format(p.score) }}{% endif %}</b></td><td>{{ p.done }}/{{ p.total }}</td></tr>{% endfor %}</table></section>{% endfor %}
 
 <section class="card"><h2>Evidence</h2>
 <div class="chips">{% for t,n in result.evidence_counts.items() %}
 <span class="pill">{{ t }} · {{ n }}</span>{% endfor %}</div></section>
 
 <section class="card"><h2>Financials (USD)</h2><table>
-<tr><td>Likelihood</td><td><b>{{ '%.4f'|format(result.likelihood) }}</b></td></tr>
-<tr><td>Exposure factor</td><td><b>{{ '%.4f'|format(result.exposure) }}</b></td></tr>
-<tr><td>Downtime cost</td><td><b>{{ '{:,.2f}'.format(result.downtime_cost) }}</b></td></tr>
-<tr><td>Estimated impact</td><td><b>{{ '{:,.2f}'.format(result.impact) }}</b></td></tr>
-<tr><td>Expected loss value</td><td><b>{{ '{:,.2f}'.format(result.elv) }}</b></td></tr></table>
-<h3>Guidance</h3><p>Premium: {{ result.premium_guidance }}</p>
-<p>Deductible: {{ result.deductible_guidance }}</p>
-<p>Required conditions: {{ result.required_conditions }}</p></section>
+<tr><td>Likelihood</td><td><b>{{ '%.4f'|format(result.financials.likelihood) }}</b></td></tr>
+<tr><td>Exposure factor</td><td><b>{{ '%.4f'|format(result.financials.exposure_factor) }}</b></td></tr>
+<tr><td>Downtime cost</td><td><b>{{ '{:,.2f}'.format(result.financials.downtime_cost) }}</b></td></tr>
+<tr><td>Estimated impact</td><td><b>{{ '{:,.2f}'.format(result.financials.estimated_impact) }}</b></td></tr>
+<tr><td>Expected loss value</td><td><b>{{ '{:,.2f}'.format(result.financials.expected_loss_value) }}</b></td></tr></table>
+<h3>Guidance</h3><p>Premium: {{ result.guidance.premium }}</p>
+<p>Deductible: {{ result.guidance.deductible }}</p>
+<p>Required conditions: {{ result.guidance.required_conditions }}</p></section>
 
 <section class="card"><p class="eyebrow">Backend API</p>
 <h2>Show Prashanth the API behind this score</h2>
-<p class="muted">This summary is scored by the same engine as <code>POST /score</code>. Open the API tab for the contract, a live payload for this asset, and Swagger docs.</p>
+<p class="muted">This summary is scored through <code>score_payload()</code>, the same code path as <code>POST /score</code> (corrected mode). Open the API tab for the contract, a live payload for this asset, and Swagger docs.</p>
 <div class="btn-row"><a class="btn" href="/field/api?assessment={{ assessment.id }}">Backend API</a>
 <a class="btn secondary" href="/docs">Open /docs</a></div></section>
 
