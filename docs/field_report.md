@@ -9,31 +9,56 @@
   needs it, note, and photo upload shrunk on the phone before upload.
 - Save on every change (HTMX), with a Saved indicator and live TRS/grade.
   Close and reopen the browser and the assessment resumes at the last check.
-- Live score reuses `rip_engine` and the evidence tag rule — the same logic as
-  `POST /score`, workbook mode by default. Unrated/incomplete checks count
-  as 0 and the screens say so.
-- Tests: 77 pass (66 existing + 11 field tests; see README for the command).
+- Live score goes through `app.scoring_service.score_payload()` in
+  corrected mode — the same code path as `POST /score` — and the screens
+  read its nested summary/domains/financials/guidance/completeness/
+  evidence result. Only complete answers are sent (Missing included);
+  incomplete/unrated checks count as 0 until rated in this copy (default
+  corrected fixes B1/B2/B4) and the screens say so. Untouched assessments
+  show "Not started" instead of TRS 100 · Critical; the summary shows ELV
+  and required conditions prominently, and confidence when
+  `score_payload()` provides it (not built in this copy's engine).
+- Photo serving/deleting only accepts plain filenames (no `/`, `\`, `..`)
+  and the resolved path must stay inside the photo directory.
+- Tests: 95 pass (see README for the command), including a test that the
+  field score exactly matches `POST /score` corrected for Facility Alpha
+  all-3s (TRS 40.0, Moderate, ELV 984,305.39, driver Physical in this
+  copy).
 - **v2 app UI:** sticky YAVA RIP app bar, bottom navigation
   (Assets/Domains/Check/Summary/API), cards, domain colours, progress
   bars/rings, TRS/grade hero, rating pills, evidence chips. Inline CSS,
   system fonts, pages well under 200 KB, forms work without JS.
 - **Backend API showcase** at `/field/api` (Prashanth's ask): live status,
   `POST /score` / `GET /health` / `/docs` / `/openapi.json`, contract,
-  evidence tag rule, Facility Alpha example, golden response
-  (TRS 40.0, Moderate), 422 format, and for the current assessment its
+  evidence tag rule, Facility Alpha example, corrected-mode golden
+  response (TRS 40.0, Moderate, ELV 984,305.39 in this copy), 422 format,
+  and for the current assessment its
   live completeness/TRS plus a copyable curl payload. Demo script (2 min)
   is in the README.
 
 ## Not done
-- No login or database yet: assessments are JSON files under `data/` and
+- Not yet ported into the team repo: `Ranadeep0802/Rip` is inaccessible
+  from here and its current main is newer (106 tests, approved fixes,
+  confidence, its own `score_payload` signature to confirm). The screens
+  need to land there as a PR on current main once access is granted; the
+  team-repo corrected golden (ELV 1,228,703.18, driver "Tie") will then
+  replace this copy's older-engine values. Confidence display is wired
+  but only appears when the team `score_payload()` returns it.
+- No login or database yet, and `/field` routes are open for the demo
+  until Ranadeep's access control lands: assessments are JSON files under `data/` and
   photos under `data/photos/` on the server running the app. This is the
   stand-in until Ranadeep's repo/login/database setup is ready to plug in.
 - No screen recording yet (checklist below).
 - Not yet tested by a person on two real phones at slow 3G (steps in README).
 
 ## Help needed
-- Ranadeep: database + login, and where assessments/photos should live in
-  production; then replace the JSON store in `app/field.py`.
+- Ranadeep: team-repo access (to port the screens onto current main),
+  database + login/access control for `/field`, and where
+  assessments/photos should live in production; then replace the JSON
+  store in `app/field.py`.
+- Prashanth: confirm the team repo's `score_payload` signature/result
+  shape (incl. confidence) when porting; this copy assumes
+  `score_payload(payload: dict) -> dict`.
 - Vinay / Prashanth: confirm the checklist and `/score` contract stay as in
   `config/checklist_v1.yaml` and `docs/score_api.md`.
 

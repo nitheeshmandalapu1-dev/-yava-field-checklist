@@ -16,7 +16,7 @@
 <div style="display:flex;gap:10px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap">
 <div><h2 style="margin-bottom:2px">{{ x.a.facility.name or 'Untitled asset' }}</h2>
 <p class="muted small" style="margin:0">{{ x.a.facility.type or '' }}{% if x.a.facility.region %} · {{ x.a.facility.region }}{% endif %}<br>Updated {{ x.a.updated_at }}</p></div>
-{% if x.result %}<span class="pill grade-{{ x.result.grade|lower }}"><span class="dot"></span>TRS {{ '%.1f'|format(x.result.trs) }} · {{ x.result.grade }}</span>{% endif %}
+{% if x.result %}{% if x.result.completeness.rated == 0 %}<span class="pill"><span class="dot"></span>Not started</span>{% else %}<span class="pill grade-{{ x.result.summary.grade|lower }}"><span class="dot"></span>TRS {{ '%.1f'|format(x.result.summary.trs) }} · {{ x.result.summary.grade }}</span>{% endif %}{% endif %}
 </div>
 <div class="bar" role="progressbar" aria-valuenow="{{ x.done }}" aria-valuemin="0" aria-valuemax="{{ x.total }}" aria-label="Checks complete">
 <i style="width:{{ (100 * x.done / x.total)|round(1) if x.total else 0 }}%"></i></div>

@@ -1,32 +1,34 @@
 {% extends "field/base.html" %}{% block title %}Domains · {{ assessment.facility.name }}{% endblock %}{% block content %}
 <section class="hero"><p class="eyebrow">Live risk score</p>
 <div class="hero-flex">
-<div class="ring" style="--p:{{ (100 * done_count / result.total)|round(1) if result.total else 0 }}" role="img"
-aria-label="{{ done_count }} of {{ result.total }} checks complete">
-<div class="ring-in"><b>{{ '%.1f'|format(result.trs) }}</b><small>TRS</small></div></div>
+<div class="ring" style="--p:{{ (100 * done_count / result.completeness.total)|round(1) if result.completeness.total else 0 }}" role="img"
+aria-label="{{ done_count }} of {{ result.completeness.total }} checks complete">
+<div class="ring-in">{% if result.completeness.rated == 0 %}<b>—</b><small>Not started</small>{% else %}<b>{{ '%.1f'|format(result.summary.trs) }}</b><small>TRS</small>{% endif %}</div></div>
 <div style="flex:1;min-width:200px"><h1 style="margin:0">{{ assessment.facility.name }}</h1>
-<p style="margin:8px 0"><span class="pill grade-{{ result.grade|lower }}"><span class="dot"></span>{{ result.grade }}</span></p>
-<p class="muted" style="margin:0">{{ done_count }}/{{ result.total }} complete · {{ result.rated }}/{{ result.total }} rated</p></div></div>
+<p style="margin:8px 0">{% if result.completeness.rated == 0 %}<span class="pill"><span class="dot"></span>Not started</span>{% else %}<span class="pill grade-{{ result.summary.grade|lower }}"><span class="dot"></span>{{ result.summary.grade }}</span>{% endif %}</p>
+<p class="muted" style="margin:0">{{ done_count }}/{{ result.completeness.total }} complete · {{ result.completeness.rated }}/{{ result.completeness.total }} rated</p></div></div>
 <div class="stats">
-<div class="stat"><small>Control score</small><b>{{ '%.1f'|format(result.control_score) }}</b></div>
-<div class="stat"><small>Dominant driver</small><b>{{ result.dominant_driver }}</b></div>
-<div class="stat"><small>Grade</small><b>{{ result.grade }}</b></div></div>
+{% if result.completeness.rated == 0 %}<div class="stat"><small>Status</small><b>Not started</b></div>
+<div class="stat"><small>Dominant driver</small><b>—</b></div>
+<div class="stat"><small>Grade</small><b>—</b></div>{% else %}<div class="stat"><small>Control score</small><b>{{ '%.1f'|format(result.summary.control_score) }}</b></div>
+<div class="stat"><small>Dominant driver</small><b>{{ result.summary.dominant_driver }}</b></div>
+<div class="stat"><small>Grade</small><b>{{ result.summary.grade }}</b></div>{% endif %}</div>
 <div class="btn-row"><a class="btn secondary" href="/field/{{ assessment.id }}/setup">Asset setup</a>
 <a class="btn" href="/field/{{ assessment.id }}/summary" style="background:#fff;color:var(--navy);border-color:#fff">Summary</a></div></section>
 
-{% if result.rated < result.total %}<p class="warn">Incomplete: unrated checks count as 0 in workbook mode, so this score will look worse until the checklist is finished.</p>{% endif %}
+{% if result.completeness.rated < result.completeness.total %}<p class="warn">Incomplete: unrated checks count as 0 until they are rated, so this score will look worse until the checklist is finished.</p>{% endif %}
 
 {% for d in domains %}<section class="card domain domain-{{ d.name }}">
 <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
 <h2 style="margin:0"><span class="pill chip-domain chip-{{ d.name }}">{{ d.label }}</span></h2>
 <span class="muted"><b>{{ d.done }}/{{ d.total }}</b> complete</span></div>
 <div class="bar"><i style="width:{{ (100 * d.done / d.total)|round(1) if d.total else 0 }}%"></i></div>
-<p class="muted" style="margin:2px 0 8px">Control {{ '%.1f'|format(d.control) }} · Risk {{ '%.1f'|format(d.risk) }}</p>
+<p class="muted" style="margin:2px 0 8px">{% if result.completeness.rated == 0 %}Not started{% else %}Control {{ '%.1f'|format(d.control) }} · Risk {{ '%.1f'|format(d.risk) }}{% endif %}</p>
 {% for p in d.params %}
 <a class="param-row" href="/field/{{ assessment.id }}/check/{{ p.first_id }}">
 <span class="grow"><b>{{ p.label }}</b>
 <span class="bar"><i style="width:{{ (100 * p.done / p.total)|round(1) if p.total else 0 }}%"></i></span>
 <span class="muted small">{{ p.done }}/{{ p.total }} complete</span></span>
-<span><b>{{ '%.1f'|format(p.score) }}</b></span><span class="chev" aria-hidden="true">›</span></a>
+<span><b>{% if result.completeness.rated == 0 %}—{% else %}{{ '%.1f'|format(p.score) }}{% endif %}</b></span><span class="chev" aria-hidden="true">›</span></a>
 {% endfor %}</section>{% endfor %}
 {% endblock %}

@@ -1,9 +1,9 @@
 {% extends "field/base.html" %}{% block title %}Backend API · YAVA RIP{% endblock %}{% block content %}
 <section class="hero"><p class="eyebrow">Backend API</p>
 <h1>Scoring API</h1>
-<p class="muted">The field screens and this API run in the same FastAPI app. Rate a check in the app, then show the exact payload and contract here.</p>
+<p class="muted">The field screens score through <code>score_payload()</code> in corrected mode — the same code path as this API. Rate a check in the app, then show the exact payload and contract here.</p>
 <p><span class="pill grade-low"><span class="dot"></span>API live · {{ health.status }}</span>
-<span class="pill">checklist_version v1</span> <span class="pill">mode workbook</span>
+<span class="pill">checklist_version v1</span> <span class="pill">mode corrected</span>
 <span class="pill">{{ checklist_total }} checks</span></p>
 <div class="btn-row"><a class="btn" href="/docs" style="background:#fff;color:var(--navy);border-color:#fff">Open /docs (Swagger)</a>
 <a class="btn secondary" href="/openapi.json">/openapi.json</a></div></section>
@@ -24,12 +24,12 @@
 {% if assessment and result %}<section class="card"><p class="eyebrow">Current assessment</p>
 <h2>{{ assessment.facility.name or 'Untitled asset' }}</h2>
 <div class="stats">
-<div class="stat"><small>TRS</small><b>{{ '%.1f'|format(result.trs) }}</b></div>
-<div class="stat"><small>Grade</small><b>{{ result.grade }}</b></div>
-<div class="stat"><small>Completeness</small><b>{{ result.rated }}/{{ result.total }} rated</b></div>
+<div class="stat"><small>TRS</small><b>{% if result.completeness.rated == 0 %}Not started{% else %}{{ '%.1f'|format(result.summary.trs) }}{% endif %}</b></div>
+<div class="stat"><small>Grade</small><b>{% if result.completeness.rated == 0 %}—{% else %}{{ result.summary.grade }}{% endif %}</b></div>
+<div class="stat"><small>Completeness</small><b>{{ result.completeness.rated }}/{{ result.completeness.total }} rated</b></div>
 <div class="stat"><small>Complete</small><b>{{ done_count }}</b></div></div>
-<div class="bar"><i style="width:{{ (100 * result.rated / result.total)|round(1) if result.total else 0 }}%"></i></div>
-{% if result.rated < result.total %}<p class="warn">Incomplete: unrated checks count as 0 in workbook mode.</p>{% endif %}
+<div class="bar"><i style="width:{{ (100 * result.completeness.rated / result.completeness.total)|round(1) if result.completeness.total else 0 }}%"></i></div>
+{% if result.completeness.rated < result.completeness.total %}<p class="warn">Incomplete: unrated checks count as 0 until they are rated.</p>{% endif %}
 <h3>Copyable curl for this asset</h3>
 <p class="muted small">Evidence <code>answers</code> format, exactly as saved in the app. No secrets in this payload.</p>
 <pre class="code" id="curl-example">{{ curl }}</pre>
@@ -42,7 +42,7 @@
 <p><a class="btn" href="/field">Go to assets</a></p></section>{% endif %}
 
 <section class="card"><h2>POST /score contract</h2>
-<p class="muted">Send <code>checklist_version</code>, <code>mode</code> (<code>workbook</code> default, or <code>corrected</code>),
+<p class="muted">Send <code>checklist_version</code>, <code>mode</code> (<code>corrected</code> for the approved fixes — what the field screens send; <code>workbook</code> is the API default),
 a <code>facility</code> object (the Control Center inputs), and exactly one of
 <code>ratings</code> (check id → 0–5 or null) or <code>answers</code> (evidence format below).
 Optional: <code>overrides</code>, and <code>fixes</code> in corrected mode. Full contract: <code>docs/score_api.md</code>.</p>
@@ -50,22 +50,26 @@ Optional: <code>overrides</code>, and <code>fixes</code> in corrected mode. Full
 <pre class="code">{{ example_request }}</pre>
 <p class="muted small">Ratings truncated above; the real example in <code>config/example_request_alpha.json</code> rates all {{ checklist_total }} checks.</p>
 <h3>Example response — golden case</h3>
-<p>Facility Alpha with every check rated 3:</p>
+<p>Facility Alpha with every check rated 3, mode <code>corrected</code> (this codebase):</p>
 <div class="stats">
 <div class="stat"><small>TRS</small><b>40.0</b></div>
 <div class="stat"><small>Grade</small><b>Moderate</b></div>
 <div class="stat"><small>Control</small><b>60.0</b></div>
-<div class="stat"><small>Completeness</small><b>{{ checklist_total }}/{{ checklist_total }}</b></div></div>
+<div class="stat"><small>Completeness</small><b>{{ checklist_total }}/{{ checklist_total }}</b></div>
+<div class="stat"><small>ELV</small><b>984,305.39</b></div>
+<div class="stat"><small>Driver</small><b>Physical</b></div></div>
 <pre class="code">{
   "checklist_version": "v1",
-  "mode": "workbook",
+  "mode": "corrected",
+  "fixes_applied": ["B1", "B2", "B4"],
   "summary": {"trs": 40.0, "control_score": 60.0,
               "grade": "Moderate", "dominant_driver": "Physical"},
   "domains": {"physical": {"control_score": 60.0, "risk_score": 40.0, "...": "..."},
               "cyber": {"...": "..."}, "operational": {"...": "..."}},
   "financials": {"currency": "USD", "likelihood": 0.5131,
-                 "expected_loss_value": 200878.65, "...": "..."},
-  "guidance": {"premium": "Standard pricing with targeted conditions", "...": "..."},
+                 "expected_loss_value": 984305.39, "...": "..."},
+  "guidance": {"premium": "Standard pricing with targeted conditions",
+               "required_conditions": "Perimeter hardening, surveillance and access upgrades", "...": "..."},
   "completeness": {"rated": {{ checklist_total }}, "total": {{ checklist_total }}, "unrated_ids": []}
 }</pre>
 </section>

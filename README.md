@@ -3,6 +3,14 @@ Risk Intelligence platform
 
 ## Field checklist screens (Stint 1)
 
+> Team-repo port still pending: this copy's engine is older than
+> `Ranadeep0802/Rip` current main (106 tests there, approved fixes,
+> confidence, and its own `score_payload` signature to confirm). Bringing
+> these screens into the team repo as a PR on current main needs repo
+> access; until then the corrected all-3s golden here is TRS 40.0,
+> Moderate, ELV 984,305.39, driver Physical — not the team repo's
+> ELV 1,228,703.18 / driver "Tie".
+
 Phone-first screens an assessor uses on site: asset list, asset setup,
 domains, one check per screen, and summary. Built with FastAPI, Jinja and
 HTMX; every check comes from `config/checklist_v1.yaml` (107 checks,
@@ -30,7 +38,8 @@ no external images; every page is well under 200 KB.
 behind the screens: live status, `POST /score` / `GET /health` /
 `GET /docs` / `GET /openapi.json` endpoints, the v1.2 contract summary,
 evidence tag rule, Facility Alpha example request, the all-3s golden
-response (TRS 40.0, Moderate), 422 error format, and — for the current
+response in corrected mode (TRS 40.0, Moderate, ELV 984,305.39 in this
+copy), 422 error format, and — for the current
 assessment — live completeness, TRS/grade and a copyable curl payload.
 API status cards also link from the asset list and summary screens.
 
@@ -66,13 +75,22 @@ python -m pytest -q
   (gitignored; set `FIELD_DATA_DIR` to move it). The assessment id is in the
   URL and a cookie, so closing and reopening the browser resumes at the
   last check. Photos live under `data/photos/<assessment>/<check>/`.
-- **Live score.** The screens reuse `rip_engine` and the evidence tag rule
-  directly — the same logic as `POST /score`, workbook mode by default —
-  rather than HTTP-looping into this app. Only complete evidence answers
-  count; incomplete saved answers are flagged and treated as unrated, and
-  unrated checks count as 0 in workbook mode (the screens warn about this).
+- **Live score.** The screens call `app.scoring_service.score_payload()`
+  with `mode="corrected"` — the same code path as `POST /score` — and read
+  its nested `summary`/`domains`/`financials`/`guidance`/`completeness`/
+  `evidence` result, rather than calling `rip_engine` directly or
+  HTTP-looping into this app. Only complete evidence answers are sent
+  (Missing-tag answers included); incomplete saved answers are flagged and
+  treated as unrated. In this copy corrected mode's default fixes are
+  B1/B2/B4 and unrated checks still count as 0 until rated (the screens
+  warn about this). An untouched assessment (0 rated) shows **Not started**
+  instead of TRS 100 · Critical. The summary prominently shows ELV and
+  required conditions, plus confidence when `score_payload()` provides it
+  (this copy's engine does not build confidence yet, so none is shown).
 - **Photos** are shrunk on the phone before upload (canvas, max 1280px,
-  JPEG ~0.8); thumbnails and delete are on the check screen.
+  JPEG ~0.8); thumbnails and delete are on the check screen. Serving and
+  deleting only accept plain filenames (no `/`, `\` or `..`) and the
+  resolved path must stay inside the photo directory.
 - Pages are mobile-first with ≥44px tap targets and small inline CSS, and
   each HTML page is well under 200 KB. HTMX loads from a CDN with `defer`.
 
@@ -80,7 +98,8 @@ python -m pytest -q
 
 ```
 app/main.py            FastAPI app (/, /health, /score, /field)
-app/score.py           POST /score wrapper
+app/scoring_service.py score_payload() — shared by POST /score and screens
+app/score.py           POST /score wrapper around score_payload()
 app/field.py           field screens + JSON store
 app/templates/field/   Jinja templates (incl. api.html Backend API showcase)
 rip_engine/            scoring engine (unchanged)
@@ -92,7 +111,9 @@ data/                  runtime assessments/photos (gitignored, not in git)
 
 ### TODO: login / database (Ranadeep)
 
-There is no login or database yet. Replace the JSON store functions in
+There is no login or database yet, and the `/field` routes (including
+photo serving) are open for the demo — they must go behind Ranadeep's
+access control before real data is entered. Replace the JSON store functions in
 `app/field.py` (`create/load/save/list_assessment`, photo paths) with the
 real database and tie assessments to the logged-in user; the screens and
 scoring do not need to change. `docker-compose.yml` reads

@@ -1,9 +1,16 @@
 """Field checklist screens (Stint 1): FastAPI + Jinja + HTMX.
 
 Persistence is a server-side JSON store until Ranadeep's database/login lands.
-Live scoring reuses rip_engine + the evidence tag rule directly (the same
-logic as POST /score) instead of HTTP-looping back into this app.
-Default scoring mode is "workbook": unrated checks count as 0.
+Live scoring goes through app.scoring_service.score_payload() — the same
+code path as POST /score — instead of calling rip_engine directly or
+HTTP-looping back into this app, so the screens display exactly the
+POST /score result (result["summary"], result["financials"], ...).
+Screens send mode="corrected" (approved fixes). In this copy corrected
+mode's default fixes are B1/B2/B4; blank/unrated checks still count as 0
+(fix B5 is not a default here), and the screens say so.
+
+The /field routes are open for the demo; they must go behind Ranadeep's
+access control before real data is entered.
 """
 import json
 import os
@@ -19,8 +26,9 @@ from fastapi import APIRouter, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
 
-from rip_engine import DOMAINS, score as engine_score
-from rip_engine.evidence import TAGS, rating_for
+from app.scoring_service import score_payload
+from rip_engine import DOMAINS
+from rip_engine.evidence import TAGS
 from rip_engine.loader import load_checklist
 
 BASE = Path(__file__).resolve().parent.parent
@@ -128,48 +136,60 @@ def is_complete(ans):
     return ans.get("assessor_finding") is not None
 
 
-def ratings_and_flags(a):
-    ratings, incomplete = {}, []
-    for item in checklist():
-        ans = a["answers"].get(item["id"])
-        if not ans:
-            ratings[item["id"]] = None
-        elif is_complete(ans):
-            try:
-                ratings[item["id"]] = rating_for(item["id"], ans)
-            except ValueError:
-                ratings[item["id"]] = None
-                incomplete.append(item["id"])
-        else:
-            ratings[item["id"]] = None
-            incomplete.append(item["id"])
-    return ratings, incomplete
+def _facility_payload(f):
+    return {k: f.get(k) for k in
+            ("name", "type", "region", *NUMERIC, "domain_weights")}
 
 
-def engine_facility(f):
-    exposure = {k: f[k] for k in NUMERIC}
-    return {"asset": {"name": f.get("name"), "type": f.get("type"),
-                      "region": f.get("region")},
-            "domain_weights": f["domain_weights"], "exposure": exposure}
+def _assessment_payload(a):
+    """POST /score payload (evidence `answers`, corrected mode) for an assessment.
+
+    Only complete answers are sent, so incomplete saved answers count as
+    unrated; Missing-tag answers are complete and are included (they score
+    as blank/unrated, per the evidence tag rule).
+    """
+    answers = {
+        cid: {"assessor_finding": ans.get("assessor_finding"),
+              "client_claim": ans.get("client_claim"),
+              "evidence_tag": ans.get("evidence_tag")}
+        for cid, ans in a["answers"].items() if is_complete(ans)
+    }
+    return {"checklist_version": "v1", "mode": "corrected",
+            "facility": _facility_payload(a["facility"]), "answers": answers}
+
+
+def _confidence(result):
+    """Confidence if score_payload provides it (team repo), else None.
+
+    This copy's engine does not build confidence yet, so nothing is
+    invented here; the summary only displays it when present.
+    """
+    for holder in (result, result.get("summary") or {},
+                   result.get("evidence") or {}):
+        if isinstance(holder, dict) and holder.get("confidence") is not None:
+            return holder["confidence"]
+    return None
 
 
 def score_assessment(a):
-    ratings, incomplete = ratings_and_flags(a)
-    result = engine_score(ratings, checklist(), engine_facility(a["facility"]),
-                          mode="workbook")
-    rated = sum(1 for v in ratings.values() if v is not None)
-    # Missing-tag answers are complete but unrated by design.
-    missing = [i for i, ans in a["answers"].items()
-               if ans.get("evidence_tag") == "Missing"]
-    result.update({
-        "rated": rated, "total": len(checklist()),
-        "incomplete_ids": incomplete, "missing_ids": missing,
-        "unrated_ids": [i for i, v in ratings.items() if v is None],
-        "evidence_counts": {t: Counter(
-            ans.get("evidence_tag") for ans in a["answers"].values()).get(t, 0)
-            for t in TAGS},
-        "control_score": 100 - result["trs"],
-    })
+    """Score via score_payload(); result is the POST /score response dict.
+
+    Extra UI-only keys: incomplete_ids (saved but not scoreable yet),
+    missing_ids, evidence_counts (all saved tags, for the chips), and
+    confidence (only when score_payload returns one).
+    """
+    result = score_payload(_assessment_payload(a))
+    result["incomplete_ids"] = [
+        i["id"] for i in checklist()
+        if a["answers"].get(i["id"]) and not is_complete(a["answers"][i["id"]])]
+    result["missing_ids"] = [i for i, ans in a["answers"].items()
+                             if ans.get("evidence_tag") == "Missing"]
+    result["evidence_counts"] = {t: Counter(
+        ans.get("evidence_tag") for ans in a["answers"].values()).get(t, 0)
+        for t in TAGS}
+    confidence = _confidence(result)
+    if confidence is not None:
+        result["confidence"] = confidence
     return result
 
 
@@ -196,11 +216,11 @@ def grouped(a, result):
             params.append({"name": name, "label": name.replace("_", " ").title(),
                            "done": p["done"], "total": len(p["items"]),
                            "first_id": p["items"][0]["id"],
-                           "score": result["parameters"][domain][name]})
+                           "score": result["domains"][domain]["parameters"][name]})
         out.append({"name": domain, "label": domain.title(), "params": params,
                     "done": d_done, "total": d_total,
-                    "control": result["control"][domain],
-                    "risk": result["risk"][domain]})
+                    "control": result["domains"][domain]["control_score"],
+                    "risk": result["domains"][domain]["risk_score"]})
     return out
 
 
@@ -302,23 +322,8 @@ def _example_request():
     ratings = data.get("ratings") or {}
     shown = dict(list(ratings.items())[:3])
     shown["..."] = "one entry per check id, 0 to 5, or null if not yet rated"
-    return {"checklist_version": "v1", "mode": "workbook",
+    return {"checklist_version": "v1", "mode": "corrected",
             "facility": data.get("facility"), "ratings": shown}
-
-
-def _assessment_payload(a):
-    """POST /score payload (evidence `answers` format) for an assessment."""
-    f = a["facility"]
-    facility = {k: f.get(k) for k in
-                ("name", "type", "region", *NUMERIC, "domain_weights")}
-    answers = {
-        cid: {"assessor_finding": ans.get("assessor_finding"),
-              "client_claim": ans.get("client_claim"),
-              "evidence_tag": ans.get("evidence_tag")}
-        for cid, ans in a["answers"].items() if ans.get("evidence_tag")
-    }
-    return {"checklist_version": "v1", "mode": "workbook",
-            "facility": facility, "answers": answers}
 
 
 @router.get("/api", response_class=HTMLResponse)
@@ -505,12 +510,31 @@ async def upload_photo(request: Request, aid: str, check_id: str,
     return RedirectResponse(f"/field/{aid}/check/{check_id}", status_code=303)
 
 
+_PLAIN_PHOTO_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*")
+
+
+def _photo_path(aid, check_id, filename):
+    """Resolve a photo filename, accepting plain names only.
+
+    Rejects anything with '/', '\\' or '..' (and any other non-plain name)
+    and guarantees the resolved path stays inside the photo directory, so
+    the URL filename cannot be used to read/delete other files.
+    """
+    if (not filename or "/" in filename or "\\" in filename
+            or ".." in filename
+            or not _PLAIN_PHOTO_NAME.fullmatch(filename)):
+        raise HTTPException(404, "photo not found")
+    d = photo_dir(aid, check_id).resolve()
+    p = (d / filename).resolve()
+    if p.parent != d:
+        raise HTTPException(404, "photo not found")
+    return p
+
+
 @router.post("/{aid}/check/{check_id}/photo/{filename}/delete")
 def delete_photo(request: Request, aid: str, check_id: str, filename: str):
     a = load_assessment(aid)
-    if Path(filename).name != filename:
-        raise HTTPException(404, "photo not found")
-    p = photo_dir(aid, check_id) / filename
+    p = _photo_path(aid, check_id, filename)
     if p.exists():
         p.unlink()
     ans = a["answers"].get(check_id, {})
@@ -527,9 +551,7 @@ def delete_photo(request: Request, aid: str, check_id: str, filename: str):
 @router.get("/{aid}/photos/{check_id}/{filename}")
 def serve_photo(aid: str, check_id: str, filename: str):
     load_assessment(aid)
-    if Path(filename).name != filename:
-        raise HTTPException(404, "photo not found")
-    p = photo_dir(aid, check_id) / filename
+    p = _photo_path(aid, check_id, filename)
     if not p.exists():
         raise HTTPException(404, "photo not found")
     return FileResponse(p)
@@ -541,5 +563,5 @@ def summary(request: Request, aid: str):
     c = ctx(request, a)
     c["domains"] = grouped(a, c["result"])
     by_id = {i["id"]: i for i in checklist()}
-    c["unrated"] = [by_id[i] for i in c["result"]["unrated_ids"]]
+    c["unrated"] = [by_id[i] for i in c["result"]["completeness"]["unrated_ids"]]
     return templates.TemplateResponse(request, "field/summary.html", c)
